@@ -3,7 +3,7 @@ import { createContext, useState, useContext } from 'react'
 const LanguageContext = createContext(null)
 
 export function LanguageProvider({ children }) {
-  const [displayMode, setDisplayMode] = useState('both') // 'en', 'mr', 'both'
+  const [displayMode, setDisplayMode] = useState('en') // 'en', 'mr', 'both'
 
   const toggleLanguage = () => {
     if (displayMode === 'both') setDisplayMode('en')
