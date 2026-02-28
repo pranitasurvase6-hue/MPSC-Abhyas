@@ -1900,6 +1900,386 @@ export const scienceBilingualMCQs = [
     difficulty: "Medium",
     topic: { en: "Biology", mr: "जीवशास्त्र" },
     marks: 2
+  },
+  {
+    id: 101,
+    question: {
+      en: "What is the chemical name of vitamin C?",
+      mr: "जीवनसत्व C चे रासायनिक नाव काय आहे?"
+    },
+    options: {
+      en: ["Ascorbic acid", "Tocopherol", "Retinol", "Calciferol"],
+      mr: ["अॅस्कॉर्बिक आम्ल", "टोकोफेरॉल", "रेटिनॉल", "कॅल्सिफेरॉल"]
+    },
+    correctAnswer: 0,
+    explanation: {
+      en: "Vitamin C is chemically known as Ascorbic acid. It is a water-soluble vitamin essential for collagen synthesis, wound healing, and immune function. Deficiency causes scurvy. Rich sources include citrus fruits, amla, guava, and green vegetables. Daily requirement is 40-90 mg for adults.",
+      mr: "जीवनसत्व C ला रासायनिकदृष्ट्या अॅस्कॉर्बिक आम्ल म्हणून ओळखले जाते. हे पाण्यात विरघळणारे जीवनसत्व आहे जे कोलेजन संश्लेषण, जखमा बरे करणे आणि रोगप्रतिकारक कार्यासाठी आवश्यक आहे. कमतरतेमुळे स्कर्व्ही होतो. लिंबूवर्गीय फळे, आमळा, पेरू आणि हिरव्या भाज्या यात भरपूर प्रमाणात आढळते. प्रौढांसाठी दैनिक आवश्यकता 40-90 मिलीग्राम आहे."
+    },
+    difficulty: "Easy",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 102,
+    question: {
+      en: "Which law states that 'equal volumes of all gases at same temperature and pressure contain equal number of molecules'?",
+      mr: "कोणता नियम सांगतो की 'समान तापमान आणि दाबावर सर्व वायूंच्या समान आकारमानात रेणूंची समान संख्या असते'?"
+    },
+    options: {
+      en: ["Boyle's Law", "Charles' Law", "Avogadro's Law", "Gay-Lussac's Law"],
+      mr: ["बॉयलचा नियम", "चार्ल्सचा नियम", "अवोगाद्रोचा नियम", "गे-लुसाकचा नियम"]
+    },
+    correctAnswer: 2,
+    explanation: {
+      en: "Avogadro's Law states that equal volumes of all gases at the same temperature and pressure contain equal number of molecules. One mole of any gas at STP (0°C, 1 atm) occupies 22.4 liters and contains 6.022 × 10²³ molecules (Avogadro's number). This law is fundamental to stoichiometry.",
+      mr: "अवोगाद्रोचा नियम सांगतो की समान तापमान आणि दाबावर सर्व वायूंच्या समान आकारमानात रेणूंची समान संख्या असते. STP (0°C, 1 atm) वर कोणत्याही वायूचा एक मोल 22.4 लिटर व्यापतो आणि 6.022 × 10²³ रेणू (अवोगाद्रो संख्या) असतात. हा नियम स्टोइकिओमेट्रीसाठी मूलभूत आहे."
+    },
+    difficulty: "Hard",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 103,
+    question: {
+      en: "Which organ regulates body temperature in humans?",
+      mr: "मानवांमध्ये शरीराचे तापमान कोणता अवयव नियंत्रित करतो?"
+    },
+    options: {
+      en: ["Liver", "Hypothalamus", "Thyroid", "Pituitary"],
+      mr: ["यकृत", "हायपोथॅलेमस", "थायरॉइड", "पिट्यूटरी"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "The hypothalamus, located in the brain, acts as the body's thermostat and regulates body temperature. It receives signals from temperature receptors in skin and blood, then triggers responses like sweating (to cool down) or shivering (to warm up). It also controls hunger, thirst, and sleep cycles.",
+      mr: "हायपोथॅलेमस, मेंदूमध्ये स्थित, शरीराचे थर्मोस्टॅट म्हणून कार्य करते आणि शरीराचे तापमान नियंत्रित करते. त्वचा आणि रक्तातील तापमान रिसेप्टर्सकडून सिग्नल प्राप्त करते, नंतर घाम येणे (थंड करण्यासाठी) किंवा थरथरणे (गरम करण्यासाठी) यासारख्या प्रतिक्रिया ट्रिगर करते. हे भूक, तहान आणि झोपेचे चक्र देखील नियंत्रित करते."
+    },
+    difficulty: "Medium",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 104,
+    question: {
+      en: "What is the SI unit of luminous intensity?",
+      mr: "प्रकाश तीव्रतेचे SI एकक काय आहे?"
+    },
+    options: {
+      en: ["Lumen", "Candela", "Lux", "Watt"],
+      mr: ["लुमेन", "कँडेला", "लक्स", "वॉट"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Candela (cd) is the SI unit of luminous intensity. It measures the amount of light emitted by a source in a particular direction. One candela is approximately the luminous intensity of a common candle. Lumen measures total light output, while lux measures illuminance (light per unit area).",
+      mr: "कँडेला (cd) हे प्रकाश तीव्रतेचे SI एकक आहे. हे एका विशिष्ट दिशेने स्रोताद्वारे उत्सर्जित प्रकाशाचे प्रमाण मोजते. एक कँडेला म्हणजे अंदाजे सामान्य मेणबत्तीची प्रकाश तीव्रता. लुमेन एकूण प्रकाश उत्पादन मोजते, तर लक्स प्रदीपन (प्रति युनिट क्षेत्र प्रकाश) मोजते."
+    },
+    difficulty: "Hard",
+    topic: { en: "Physics", mr: "भौतिकशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 105,
+    question: {
+      en: "Which acid is present in grapes?",
+      mr: "द्राक्षांमध्ये कोणते आम्ल असते?"
+    },
+    options: {
+      en: ["Citric acid", "Tartaric acid", "Malic acid", "Oxalic acid"],
+      mr: ["सायट्रिक आम्ल", "टार्टरिक आम्ल", "मॅलिक आम्ल", "ऑक्झॅलिक आम्ल"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Tartaric acid is the main acid present in grapes. It is also found in tamarind and bananas. This acid is used in baking powder, wine making, and as a food additive. Grapes also contain small amounts of malic and citric acids. Tartaric acid gives grapes their characteristic tart taste.",
+      mr: "टार्टरिक आम्ल हे द्राक्षांमध्ये असलेले मुख्य आम्ल आहे. हे चिंच आणि केळीमध्ये देखील आढळते. हे आम्ल बेकिंग पावडर, वाइन बनवणे आणि अन्न मिश्रित पदार्थ म्हणून वापरले जाते. द्राक्षांमध्ये मॅलिक आणि सायट्रिक आम्लांचे थोडे प्रमाण देखील असते. टार्टरिक आम्ल द्राक्षांना त्यांची वैशिष्ट्यपूर्ण आंबट चव देते."
+    },
+    difficulty: "Medium",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 106,
+    question: {
+      en: "What is the function of hemoglobin in blood?",
+      mr: "रक्तातील हिमोग्लोबिनचे कार्य काय आहे?"
+    },
+    options: {
+      en: ["Fight infections", "Transport oxygen", "Clot blood", "Produce antibodies"],
+      mr: ["संसर्गाशी लढा", "ऑक्सिजन वाहतूक", "रक्त गोठवणे", "प्रतिपिंडे तयार करणे"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Hemoglobin is a protein in red blood cells that transports oxygen from lungs to body tissues and carbon dioxide back to lungs. It contains iron which binds oxygen. Normal hemoglobin levels: Men 13.5-17.5 g/dL, Women 12-15.5 g/dL. Low hemoglobin causes anemia. Each hemoglobin molecule can carry 4 oxygen molecules.",
+      mr: "हिमोग्लोबिन हे लाल रक्त पेशींमधील प्रथिन आहे जे फुफ्फुसांपासून शरीराच्या ऊतींपर्यंत ऑक्सिजन आणि कार्बन डायऑक्साइड परत फुफ्फुसांपर्यंत वाहतूक करते. त्यात लोह असते जे ऑक्सिजन बांधते. सामान्य हिमोग्लोबिन पातळी: पुरुष 13.5-17.5 g/dL, महिला 12-15.5 g/dL. कमी हिमोग्लोबिनमुळे अशक्तपणा होतो. प्रत्येक हिमोग्लोबिन रेणू 4 ऑक्सिजन रेणू वाहून नेऊ शकतो."
+    },
+    difficulty: "Easy",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 107,
+    question: {
+      en: "Which mirror is used in car headlights?",
+      mr: "कार हेडलाइटमध्ये कोणता आरसा वापरला जातो?"
+    },
+    options: {
+      en: ["Plane mirror", "Concave mirror", "Convex mirror", "Parabolic mirror"],
+      mr: ["समतल आरसा", "अवतल आरसा", "बहिर्वक्र आरसा", "पॅराबोलिक आरसा"]
+    },
+    correctAnswer: 3,
+    explanation: {
+      en: "Parabolic mirrors (a type of concave mirror) are used in car headlights. They reflect light rays parallel to the principal axis, creating a strong, focused beam. The bulb is placed at the focus of the parabolic mirror. This design provides maximum illumination on the road ahead. Convex mirrors are used in side-view mirrors.",
+      mr: "पॅराबोलिक आरसे (अवतल आरशाचा एक प्रकार) कार हेडलाइटमध्ये वापरले जातात. ते मुख्य अक्षाच्या समांतर प्रकाश किरणे परावर्तित करतात, एक मजबूत, केंद्रित किरण तयार करतात. बल्ब पॅराबोलिक आरशाच्या फोकसवर ठेवला जातो. हे डिझाइन पुढील रस्त्यावर जास्तीत जास्त प्रकाश प्रदान करते. बहिर्वक्र आरसे साइड-व्ह्यू मिररमध्ये वापरले जातात."
+    },
+    difficulty: "Medium",
+    topic: { en: "Physics", mr: "भौतिकशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 108,
+    question: {
+      en: "What is the chemical formula of glucose?",
+      mr: "ग्लुकोजचे रासायनिक सूत्र काय आहे?"
+    },
+    options: {
+      en: ["C6H12O6", "C12H22O11", "C6H10O5", "C5H10O5"],
+      mr: ["C6H12O6", "C12H22O11", "C6H10O5", "C5H10O5"]
+    },
+    correctAnswer: 0,
+    explanation: {
+      en: "Glucose has the chemical formula C6H12O6. It is a simple sugar (monosaccharide) and the primary source of energy for cells. Glucose is produced by plants during photosynthesis. Blood glucose levels are regulated by insulin and glucagon. Normal fasting blood glucose: 70-100 mg/dL. C12H22O11 is sucrose (table sugar).",
+      mr: "ग्लुकोजचे रासायनिक सूत्र C6H12O6 आहे. ही एक साधी साखर (मोनोसॅकेराइड) आहे आणि पेशींसाठी ऊर्जेचा प्राथमिक स्रोत आहे. प्रकाशसंश्लेषणादरम्यान वनस्पतींद्वारे ग्लुकोज तयार केला जातो. रक्तातील ग्लुकोज पातळी इन्सुलिन आणि ग्लुकागॉनद्वारे नियंत्रित केली जाते. सामान्य उपवास रक्त ग्लुकोज: 70-100 mg/dL. C12H22O11 हे सुक्रोज (टेबल शुगर) आहे."
+    },
+    difficulty: "Easy",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 109,
+    question: {
+      en: "Which gland produces tears?",
+      mr: "कोणती ग्रंथी अश्रू तयार करते?"
+    },
+    options: {
+      en: ["Salivary gland", "Lacrimal gland", "Sebaceous gland", "Sweat gland"],
+      mr: ["लाळ ग्रंथी", "अश्रु ग्रंथी", "वसा ग्रंथी", "घाम ग्रंथी"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Lacrimal glands produce tears. Located above each eye, they secrete tears that keep eyes moist, wash away debris, and contain lysozyme (an antibacterial enzyme). Tears drain through lacrimal ducts into the nose. Emotional tears contain stress hormones. Dry eye syndrome occurs when lacrimal glands don't produce enough tears.",
+      mr: "अश्रु ग्रंथी अश्रू तयार करतात. प्रत्येक डोळ्याच्या वर स्थित, ते अश्रू स्रावित करतात जे डोळे ओलसर ठेवतात, मोडतोड धुवून टाकतात आणि लायसोझाइम (जीवाणूनाशक एंजाइम) असतात. अश्रू अश्रु नलिकांद्वारे नाकात वाहून जातात. भावनिक अश्रूंमध्ये तणाव संप्रेरक असतात. जेव्हा अश्रु ग्रंथी पुरेसे अश्रू तयार करत नाहीत तेव्हा कोरडे डोळे सिंड्रोम होतो."
+    },
+    difficulty: "Easy",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 110,
+    question: {
+      en: "What is the escape velocity from Earth's surface?",
+      mr: "पृथ्वीच्या पृष्ठभागावरून सुटण्याचा वेग किती आहे?"
+    },
+    options: {
+      en: ["7.9 km/s", "11.2 km/s", "15.5 km/s", "20.1 km/s"],
+      mr: ["7.9 km/s", "11.2 km/s", "15.5 km/s", "20.1 km/s"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Escape velocity from Earth's surface is 11.2 km/s (40,320 km/h). This is the minimum velocity needed for an object to escape Earth's gravitational pull without further propulsion. It depends on the planet's mass and radius. Moon's escape velocity is 2.4 km/s. Orbital velocity (to orbit Earth) is 7.9 km/s.",
+      mr: "पृथ्वीच्या पृष्ठभागावरून सुटण्याचा वेग 11.2 km/s (40,320 km/h) आहे. पुढील प्रणोदनाशिवाय पृथ्वीच्या गुरुत्वाकर्षण खेचातून सुटण्यासाठी वस्तूला आवश्यक असलेला हा किमान वेग आहे. हे ग्रहाच्या वस्तुमान आणि त्रिज्यावर अवलंबून असते. चंद्राचा सुटण्याचा वेग 2.4 km/s आहे. कक्षीय वेग (पृथ्वीभोवती फिरण्यासाठी) 7.9 km/s आहे."
+    },
+    difficulty: "Hard",
+    topic: { en: "Physics", mr: "भौतिकशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 111,
+    question: {
+      en: "Which element is known as 'Quicksilver'?",
+      mr: "कोणत्या मूलद्रव्याला 'क्विकसिल्व्हर' म्हणून ओळखले जाते?"
+    },
+    options: {
+      en: ["Silver", "Mercury", "Platinum", "Aluminum"],
+      mr: ["चांदी", "पारा", "प्लॅटिनम", "अॅल्युमिनियम"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Mercury is known as 'Quicksilver' because it is a silvery liquid metal at room temperature. Its chemical symbol is Hg (from Latin 'Hydrargyrum' meaning liquid silver). Mercury is toxic and used in thermometers, barometers, and fluorescent lamps. It is the only metal that is liquid at room temperature.",
+      mr: "पाराला 'क्विकसिल्व्हर' म्हणून ओळखले जाते कारण खोलीच्या तापमानात ती चांदीसारखी द्रव धातू आहे. त्याचे रासायनिक चिन्ह Hg आहे (लॅटिन 'हायड्रार्जिरम' पासून ज्याचा अर्थ द्रव चांदी). पारा विषारी आहे आणि थर्मामीटर, बॅरोमीटर आणि फ्लोरोसेंट दिव्यांमध्ये वापरला जातो. खोलीच्या तापमानात द्रव असलेली ही एकमेव धातू आहे."
+    },
+    difficulty: "Easy",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 112,
+    question: {
+      en: "What is the normal gestation period in humans?",
+      mr: "मानवांमध्ये सामान्य गर्भधारणा कालावधी किती आहे?"
+    },
+    options: {
+      en: ["7 months", "9 months", "10 months", "11 months"],
+      mr: ["7 महिने", "9 महिने", "10 महिने", "11 महिने"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "The normal gestation period in humans is approximately 9 months or 280 days (40 weeks) from the last menstrual period. This is divided into three trimesters of about 3 months each. Premature birth occurs before 37 weeks, and post-term pregnancy extends beyond 42 weeks. The baby develops from a single cell to a fully formed human during this period.",
+      mr: "मानवांमध्ये सामान्य गर्भधारणा कालावधी शेवटच्या मासिक पाळीपासून अंदाजे 9 महिने किंवा 280 दिवस (40 आठवडे) आहे. हे प्रत्येकी सुमारे 3 महिन्यांच्या तीन त्रैमासिकांमध्ये विभागले गेले आहे. अकाली जन्म 37 आठवड्यांपूर्वी होतो आणि पोस्ट-टर्म गर्भधारणा 42 आठवड्यांपलीकडे वाढते. या कालावधीत बाळ एका पेशीपासून पूर्णपणे तयार झालेल्या मानवापर्यंत विकसित होते."
+    },
+    difficulty: "Easy",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 113,
+    question: {
+      en: "Which type of electromagnetic radiation has the longest wavelength?",
+      mr: "कोणत्या प्रकारच्या विद्युत चुंबकीय किरणोत्सर्गाची तरंगलांबी सर्वात लांब आहे?"
+    },
+    options: {
+      en: ["Radio waves", "Microwaves", "Infrared", "Visible light"],
+      mr: ["रेडिओ लहरी", "मायक्रोवेव्ह", "अवरक्त", "दृश्य प्रकाश"]
+    },
+    correctAnswer: 0,
+    explanation: {
+      en: "Radio waves have the longest wavelength in the electromagnetic spectrum, ranging from 1 mm to 100 km. They have the lowest frequency and energy. The electromagnetic spectrum in order of increasing wavelength: Gamma rays < X-rays < UV < Visible < Infrared < Microwaves < Radio waves. Radio waves are used in broadcasting, communication, and radar.",
+      mr: "रेडिओ लहरींची विद्युत चुंबकीय स्पेक्ट्रममध्ये सर्वात लांब तरंगलांबी आहे, 1 मिमी ते 100 किमी पर्यंत. त्यांची वारंवारता आणि ऊर्जा सर्वात कमी आहे. वाढत्या तरंगलांबीच्या क्रमाने विद्युत चुंबकीय स्पेक्ट्रम: गॅमा किरणे < एक्स-किरणे < UV < दृश्य < अवरक्त < मायक्रोवेव्ह < रेडिओ लहरी. रेडिओ लहरी प्रसारण, संप्रेषण आणि रडारमध्ये वापरल्या जातात."
+    },
+    difficulty: "Medium",
+    topic: { en: "Physics", mr: "भौतिकशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 114,
+    question: {
+      en: "What is the main component of LPG (Liquefied Petroleum Gas)?",
+      mr: "LPG (द्रवीभूत पेट्रोलियम वायू) चा मुख्य घटक काय आहे?"
+    },
+    options: {
+      en: ["Methane", "Butane and Propane", "Ethane", "Pentane"],
+      mr: ["मिथेन", "ब्युटेन आणि प्रोपेन", "इथेन", "पेंटेन"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "LPG (Liquefied Petroleum Gas) mainly consists of Butane (C4H10) and Propane (C3H8). It is obtained during petroleum refining and natural gas processing. LPG is stored under pressure in liquid form and vaporizes when released. It is used for cooking, heating, and as vehicle fuel. Ethyl mercaptan is added to give it a smell for leak detection.",
+      mr: "LPG (द्रवीभूत पेट्रोलियम वायू) मुख्यतः ब्युटेन (C4H10) आणि प्रोपेन (C3H8) यांचा समावेश आहे. हे पेट्रोलियम शुद्धीकरण आणि नैसर्गिक वायू प्रक्रियेदरम्यान मिळवले जाते. LPG दाबाखाली द्रव स्वरूपात साठवला जातो आणि सोडल्यावर बाष्पीभूत होतो. हे स्वयंपाक, गरम करणे आणि वाहन इंधन म्हणून वापरले जाते. गळती शोधण्यासाठी वास देण्यासाठी इथाइल मर्कॅप्टन जोडले जाते."
+    },
+    difficulty: "Medium",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 115,
+    question: {
+      en: "Which blood vessel carries oxygenated blood from lungs to heart?",
+      mr: "कोणती रक्तवाहिनी फुफ्फुसांपासून हृदयापर्यंत ऑक्सिजनयुक्त रक्त वाहून नेते?"
+    },
+    options: {
+      en: ["Pulmonary artery", "Pulmonary vein", "Aorta", "Vena cava"],
+      mr: ["फुफ्फुसीय धमनी", "फुफ्फुसीय शिरा", "महाधमनी", "व्हेना कावा"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Pulmonary veins carry oxygenated blood from lungs to the left atrium of the heart. This is an exception as veins usually carry deoxygenated blood. There are four pulmonary veins (two from each lung). Pulmonary arteries carry deoxygenated blood from heart to lungs. Aorta carries oxygenated blood from heart to body. Vena cava brings deoxygenated blood to heart.",
+      mr: "फुफ्फुसीय शिरा फुफ्फुसांपासून हृदयाच्या डाव्या अलिंदापर्यंत ऑक्सिजनयुक्त रक्त वाहून नेतात. हा अपवाद आहे कारण शिरा सामान्यतः ऑक्सिजनरहित रक्त वाहून नेतात. चार फुफ्फुसीय शिरा आहेत (प्रत्येक फुफ्फुसातून दोन). फुफ्फुसीय धमन्या हृदयापासून फुफ्फुसांपर्यंत ऑक्सिजनरहित रक्त वाहून नेतात. महाधमनी हृदयापासून शरीरापर्यंत ऑक्सिजनयुक्त रक्त वाहून नेते. व्हेना कावा हृदयाकडे ऑक्सिजनरहित रक्त आणते."
+    },
+    difficulty: "Medium",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 116,
+    question: {
+      en: "What is the principle of a transformer?",
+      mr: "ट्रान्सफॉर्मरचे तत्त्व काय आहे?"
+    },
+    options: {
+      en: ["Electromagnetic induction", "Electrostatic induction", "Thermal conduction", "Photoelectric effect"],
+      mr: ["विद्युत चुंबकीय प्रेरण", "स्थिरविद्युत प्रेरण", "थर्मल वहन", "प्रकाश विद्युत प्रभाव"]
+    },
+    correctAnswer: 0,
+    explanation: {
+      en: "Transformers work on the principle of electromagnetic induction (Faraday's Law). When alternating current flows through the primary coil, it creates a changing magnetic field that induces voltage in the secondary coil. Step-up transformers increase voltage, step-down transformers decrease voltage. Transformers only work with AC, not DC. Power remains constant (ignoring losses).",
+      mr: "ट्रान्सफॉर्मर विद्युत चुंबकीय प्रेरणाच्या तत्त्वावर (फॅराडेचा नियम) कार्य करतात. जेव्हा प्राथमिक कॉइलमधून पर्यायी प्रवाह वाहतो, तेव्हा ते बदलणारे चुंबकीय क्षेत्र तयार करते जे दुय्यम कॉइलमध्ये व्होल्टेज प्रेरित करते. स्टेप-अप ट्रान्सफॉर्मर व्होल्टेज वाढवतात, स्टेप-डाउन ट्रान्सफॉर्मर व्होल्टेज कमी करतात. ट्रान्सफॉर्मर फक्त AC सह कार्य करतात, DC सह नाही. शक्ती स्थिर राहते (नुकसान दुर्लक्षित करून)."
+    },
+    difficulty: "Hard",
+    topic: { en: "Physics", mr: "भौतिकशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 117,
+    question: {
+      en: "Which acid is used in car batteries?",
+      mr: "कार बॅटरीमध्ये कोणते आम्ल वापरले जाते?"
+    },
+    options: {
+      en: ["Hydrochloric acid", "Nitric acid", "Sulfuric acid", "Acetic acid"],
+      mr: ["हायड्रोक्लोरिक आम्ल", "नायट्रिक आम्ल", "सल्फ्यूरिक आम्ल", "अॅसिटिक आम्ल"]
+    },
+    correctAnswer: 2,
+    explanation: {
+      en: "Sulfuric acid (H2SO4) is used in car batteries (lead-acid batteries). The battery contains lead plates immersed in dilute sulfuric acid. During discharge, chemical energy converts to electrical energy. Sulfuric acid is highly corrosive and must be handled carefully. Battery acid concentration is typically 30-50%. It is also called 'oil of vitriol'.",
+      mr: "सल्फ्यूरिक आम्ल (H2SO4) कार बॅटरीमध्ये (लीड-ऍसिड बॅटरी) वापरले जाते. बॅटरीमध्ये पातळ सल्फ्यूरिक आम्लात बुडवलेल्या शिशाच्या प्लेट्स असतात. डिस्चार्जदरम्यान, रासायनिक ऊर्जा विद्युत ऊर्जेमध्ये रूपांतरित होते. सल्फ्यूरिक आम्ल अत्यंत संक्षारक आहे आणि काळजीपूर्वक हाताळले पाहिजे. बॅटरी आम्ल एकाग्रता सामान्यतः 30-50% असते. याला 'ऑइल ऑफ व्हिट्रिऑल' देखील म्हणतात."
+    },
+    difficulty: "Easy",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 118,
+    question: {
+      en: "What is the function of platelets in blood?",
+      mr: "रक्तातील प्लेटलेट्सचे कार्य काय आहे?"
+    },
+    options: {
+      en: ["Transport oxygen", "Fight infections", "Blood clotting", "Carry nutrients"],
+      mr: ["ऑक्सिजन वाहतूक", "संसर्गाशी लढा", "रक्त गोठणे", "पोषक तत्वे वाहून नेणे"]
+    },
+    correctAnswer: 2,
+    explanation: {
+      en: "Platelets (thrombocytes) are responsible for blood clotting. When a blood vessel is injured, platelets stick together at the site to form a plug and release chemicals that activate clotting factors. This prevents excessive bleeding. Normal platelet count: 150,000-450,000 per microliter. Low platelet count (thrombocytopenia) causes bleeding disorders. High count (thrombocytosis) increases clot risk.",
+      mr: "प्लेटलेट्स (थ्रोम्बोसाइट्स) रक्त गोठण्यासाठी जबाबदार आहेत. जेव्हा रक्तवाहिनी दुखापत होते, तेव्हा प्लेटलेट्स प्लग तयार करण्यासाठी जागेवर एकत्र चिकटतात आणि गोठण्याचे घटक सक्रिय करणारे रसायने सोडतात. हे जास्त रक्तस्त्राव प्रतिबंधित करते. सामान्य प्लेटलेट संख्या: प्रति मायक्रोलिटर 150,000-450,000. कमी प्लेटलेट संख्या (थ्रोम्बोसाइटोपेनिया) रक्तस्त्राव विकार निर्माण करते. जास्त संख्या (थ्रोम्बोसाइटोसिस) गुठळी जोखीम वाढवते."
+    },
+    difficulty: "Easy",
+    topic: { en: "Biology", mr: "जीवशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 119,
+    question: {
+      en: "Which law explains why a ball thrown upward comes back down?",
+      mr: "वर फेकलेला चेंडू परत खाली का येतो हे कोणता नियम स्पष्ट करतो?"
+    },
+    options: {
+      en: ["Newton's First Law", "Law of Universal Gravitation", "Law of Conservation of Energy", "Archimedes' Principle"],
+      mr: ["न्यूटनचा पहिला नियम", "सार्वत्रिक गुरुत्वाकर्षणाचा नियम", "ऊर्जा संवर्धनाचा नियम", "आर्किमिडीजचे तत्त्व"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Newton's Law of Universal Gravitation explains why objects fall back to Earth. It states that every mass attracts every other mass with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. Earth's gravity (9.8 m/s²) pulls all objects toward its center. This force gives objects weight.",
+      mr: "न्यूटनचा सार्वत्रिक गुरुत्वाकर्षणाचा नियम स्पष्ट करतो की वस्तू पृथ्वीवर परत का पडतात. हे सांगते की प्रत्येक वस्तुमान इतर प्रत्येक वस्तुमानाला त्यांच्या वस्तुमानांच्या गुणाकाराच्या प्रमाणात आणि त्यांच्यातील अंतराच्या वर्गाच्या व्यस्त प्रमाणात बलाने आकर्षित करते. पृथ्वीचे गुरुत्वाकर्षण (9.8 m/s²) सर्व वस्तूंना त्याच्या केंद्राकडे खेचते. हे बल वस्तूंना वजन देते."
+    },
+    difficulty: "Medium",
+    topic: { en: "Physics", mr: "भौतिकशास्त्र" },
+    marks: 2
+  },
+  {
+    id: 120,
+    question: {
+      en: "What is the chemical name of common bleaching powder?",
+      mr: "सामान्य ब्लीचिंग पावडरचे रासायनिक नाव काय आहे?"
+    },
+    options: {
+      en: ["Sodium hypochlorite", "Calcium hypochlorite", "Sodium chloride", "Calcium carbonate"],
+      mr: ["सोडियम हायपोक्लोराइट", "कॅल्शियम हायपोक्लोराइट", "सोडियम क्लोराईड", "कॅल्शियम कार्बोनेट"]
+    },
+    correctAnswer: 1,
+    explanation: {
+      en: "Bleaching powder is Calcium hypochlorite [Ca(OCl)2]. It is produced by passing chlorine gas over slaked lime [Ca(OH)2]. Used for bleaching cotton, linen, wood pulp, and disinfecting water. It releases chlorine which has bleaching and germicidal properties. Also called chlorinated lime. It has a strong smell of chlorine and is stored in airtight containers.",
+      mr: "ब्लीचिंग पावडर म्हणजे कॅल्शियम हायपोक्लोराइट [Ca(OCl)2]. स्लेक्ड लाइम [Ca(OH)2] वर क्लोरीन वायू पास करून हे तयार केले जाते. कापूस, तागाचे कापड, लाकूड लगदा ब्लीच करण्यासाठी आणि पाणी निर्जंतुकीकरणासाठी वापरले जाते. हे क्लोरीन सोडते ज्यामध्ये ब्लीचिंग आणि जंतुनाशक गुणधर्म आहेत. क्लोरिनेटेड लाइम देखील म्हणतात. त्याला क्लोरीनचा तीव्र वास येतो आणि हवाबंद कंटेनरमध्ये साठवले जाते."
+    },
+    difficulty: "Medium",
+    topic: { en: "Chemistry", mr: "रसायनशास्त्र" },
+    marks: 2
   }
 ]
 

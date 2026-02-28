@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.db.session import get_db
-from app.models.question import Question, Subject
+from app.models.question import Question, Subject, DescriptiveQuestion
 from app.schemas.question import (
     QuestionCreate, QuestionUpdate, Question as QuestionSchema,
-    QuestionList, Subject as SubjectSchema, SubjectCreate, SubjectUpdate
+    QuestionList, Subject as SubjectSchema, SubjectCreate, SubjectUpdate,
+    DescriptiveQuestionCreate, DescriptiveQuestionUpdate, DescriptiveQuestion as DescriptiveQuestionSchema,
+    DescriptiveQuestionList
 )
 from app.services.ai_service import generate_answer_and_explanation, generate_bulk_answers
 from pydantic import BaseModel
@@ -158,3 +160,40 @@ def delete_question(question_id: int, db: Session = Depends(get_db)):
     db_question.is_active = False
     db.commit()
     return {"message": "Question deleted successfully"}
+
+
+# Descriptive Question endpoints
+@router.get("/descriptive", response_model=DescriptiveQuestionList)
+def get_descriptive_questions(
+    subject_id: Optional[int] = None,
+    subject_name: Optional[str] = None,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=500),
+    db: Session = Depends(get_db)
+):
+    """Get descriptive questions by subject_id or subject_name"""
+    query = db.query(DescriptiveQuestion).filter(DescriptiveQuestion.is_active == True)
+    
+    if subject_id:
+        query = query.filter(DescriptiveQuestion.subject_id == subject_id)
+    elif subject_name:
+        subject = db.query(Subject).filter(Subject.name == subject_name).first()
+        if subject:
+            query = query.filter(DescriptiveQuestion.subject_id == subject.id)
+    
+    total = query.count()
+    questions = query.offset(skip).limit(limit).all()
+    return {"total": total, "questions": questions}
+
+
+@router.post("/descriptive", response_model=DescriptiveQuestionSchema)
+def create_descriptive_question(question: DescriptiveQuestionCreate, db: Session = Depends(get_db)):
+    subject = db.query(Subject).filter(Subject.id == question.subject_id).first()
+    if not subject:
+        raise HTTPException(status_code=404, detail="Subject not found")
+    
+    db_question = DescriptiveQuestion(**question.model_dump())
+    db.add(db_question)
+    db.commit()
+    db.refresh(db_question)
+    return db_question

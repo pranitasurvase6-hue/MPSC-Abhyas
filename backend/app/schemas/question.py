@@ -66,3 +66,52 @@ class Question(QuestionBase):
 class QuestionList(BaseModel):
     total: int
     questions: List[Question]
+
+
+# Descriptive Question schemas
+class DescriptiveQuestionBase(BaseModel):
+    subject_id: int
+    question: str
+    question_mr: Optional[str] = None
+    key_points: dict  # {"en": [...], "mr": [...]}
+    marks: int = 15
+    word_limit: int = 250
+    time_limit: int = 15
+    topic: Optional[str] = None
+    topic_mr: Optional[str] = None
+    sample_answer: Optional[str] = None
+    sample_answer_mr: Optional[str] = None
+    difficulty: Optional[str] = "medium"
+
+
+class DescriptiveQuestionCreate(DescriptiveQuestionBase):
+    pass
+
+
+class DescriptiveQuestionUpdate(BaseModel):
+    question: Optional[str] = None
+    question_mr: Optional[str] = None
+    key_points: Optional[dict] = None
+    marks: Optional[int] = None
+    word_limit: Optional[int] = None
+    time_limit: Optional[int] = None
+    topic: Optional[str] = None
+    topic_mr: Optional[str] = None
+    sample_answer: Optional[str] = None
+    sample_answer_mr: Optional[str] = None
+    difficulty: Optional[str] = None
+
+
+class DescriptiveQuestion(DescriptiveQuestionBase):
+    id: int
+    created_at: datetime
+    updated_at: Optional[datetime] = None
+    subject: Optional[Subject] = None
+    
+    class Config:
+        from_attributes = True
+
+
+class DescriptiveQuestionList(BaseModel):
+    total: int
+    questions: List[DescriptiveQuestion]

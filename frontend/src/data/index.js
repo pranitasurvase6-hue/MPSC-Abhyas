@@ -9,12 +9,13 @@ import currentAffairsMCQs from './mcqs/current-affairs'
 import csatMCQs from './mcqs/csat'
 import ancientHistoryMCQs from './mcqs/ancient-history'
 
-// Descriptive
-import historyDescriptive from './descriptive/history'
-import geographyDescriptive from './descriptive/geography'
+// Descriptive - Bilingual (like MCQs)
+import historyDescriptiveBilingual from './descriptive/history-bilingual'
+import scienceDescriptiveBilingual from './descriptive/science-bilingual'
+import geographyDescriptiveBilingual from './descriptive/geography-bilingual'
+// Descriptive - English only (fallback)
 import polityDescriptive from './descriptive/polity'
 import economyDescriptive from './descriptive/economy'
-import scienceDescriptive from './descriptive/science'
 import environmentDescriptive from './descriptive/environment'
 import currentAffairsDescriptive from './descriptive/current-affairs'
 import csatDescriptive from './descriptive/csat'
@@ -32,11 +33,14 @@ export const mcqData = {
 }
 
 export const descriptiveData = {
-  'History': historyDescriptive,
-  'Geography': geographyDescriptive,
+  'History': historyDescriptiveBilingual,
+  'Modern History': historyDescriptiveBilingual,
+  'Ancient History': historyDescriptiveBilingual,
+  'Medieval History': historyDescriptiveBilingual,
+  'Geography': geographyDescriptiveBilingual,
   'Polity': polityDescriptive,
   'Economy': economyDescriptive,
-  'Science': scienceDescriptive,
+  'Science': scienceDescriptiveBilingual,
   'Environment': environmentDescriptive,
   'Current Affairs': currentAffairsDescriptive,
   'CSAT': csatDescriptive,

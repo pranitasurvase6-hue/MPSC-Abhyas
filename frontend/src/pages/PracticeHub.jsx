@@ -574,7 +574,101 @@ function MCQListComponent({ subject }) {
 }
 
 function DescriptiveListComponent({ subject }) {
-  const questions = descriptiveData[subject] || []
+  const { displayMode } = useLanguage()
+  const [questions, setQuestions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [currentPage, setCurrentPage] = useState(1)
+  const questionsPerPage = 10
+
+  // Subjects with backend data: fetch from backend; others: use local descriptiveData
+  useEffect(() => {
+    const backendSubjects = ['History', 'Modern History', 'Ancient History', 'Medieval History', 'Geography', 'Polity', 'Economy', 'Science', 'Environment', 'Current Affairs', 'CSAT']
+    if (backendSubjects.includes(subject)) {
+      setLoading(true)
+      setCurrentPage(1)
+      // Fetch by selected subject - each subject has its own questions in backend
+      const subjectToFetch = subject
+      // Fetch ALL questions with high limit
+      fetch(`${API_URL}/questions/descriptive?subject_name=${encodeURIComponent(subjectToFetch)}&limit=500`)
+        .then((res) => res.ok ? res.json() : { questions: [] })
+        .then((data) => {
+          console.log(`📊 Fetched ${data.questions?.length || 0} questions for ${subject}`)
+          setQuestions(data.questions || [])
+        })
+        .catch((err) => {
+          console.error('Error fetching descriptive questions:', err)
+          setQuestions([])
+        })
+        .finally(() => setLoading(false))
+    } else {
+      setQuestions(descriptiveData[subject] || [])
+      setLoading(false)
+      setCurrentPage(1)
+    }
+  }, [subject])
+
+  const getQuestionText = (q) => {
+    if (!q || !q.question) return ''
+    const en = q.question_mr ? q.question : (q.question?.en ?? q.question)
+    const mr = q.question_mr || (q.question?.mr ?? '')
+    if (displayMode === 'mr') return mr || en
+    if (displayMode === 'both' && mr) {
+      return (
+        <div className="space-y-1">
+          <p>{en}</p>
+          <p className="text-gray-600 text-base">{mr}</p>
+        </div>
+      )
+    }
+    return en
+  }
+
+  const getKeyPoints = (q) => {
+    if (!q) return []
+    const enArr = q.key_points?.en || q.keyPoints?.en || (Array.isArray(q.keyPoints) ? q.keyPoints : [])
+    const mrArr = q.key_points?.mr || q.keyPoints?.mr || []
+    if (displayMode === 'mr') return mrArr.length ? mrArr : enArr
+    if (displayMode === 'both' && mrArr.length) {
+      return enArr.map((e, i) => (
+        <span key={i} className="block">
+          <span>{e}</span>
+          <span className="text-gray-600 text-sm block">{mrArr[i] || ''}</span>
+        </span>
+      ))
+    }
+    return enArr
+  }
+
+  const getSampleAnswer = (q) => {
+    if (!q) return null
+    const en = q.sample_answer || q.sampleAnswer?.en || q.sampleAnswer
+    const mr = q.sample_answer_mr || q.sampleAnswer?.mr
+    if (displayMode === 'mr') return mr || en
+    if (displayMode === 'both' && mr) {
+      return (
+        <div className="space-y-2">
+          <p>{en}</p>
+          <p className="text-gray-600 text-sm">{mr}</p>
+        </div>
+      )
+    }
+    return en
+  }
+
+  const getTopicText = (q) => {
+    if (!q) return ''
+    if (q.topic_mr) return displayMode === 'mr' ? q.topic_mr : (q.topic || '')
+    if (typeof q.topic === 'object' && q.topic?.en) return displayMode === 'mr' ? q.topic.mr : q.topic.en
+    return q.topic || ''
+  }
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center p-12">
+        <p className="text-gray-500">Loading descriptive questions...</p>
+      </div>
+    )
+  }
 
   if (questions.length === 0) {
     return (
@@ -586,37 +680,51 @@ function DescriptiveListComponent({ subject }) {
     )
   }
 
+  // Pagination calculations
+  const totalPages = Math.ceil(questions.length / questionsPerPage)
+  const startIndex = (currentPage - 1) * questionsPerPage
+  const endIndex = startIndex + questionsPerPage
+  const currentQuestions = questions.slice(startIndex, endIndex)
+
+  const goToPage = (page) => {
+    if (page < 1 || page > totalPages) return
+    setCurrentPage(page)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className="space-y-8">
       <div className="bg-purple-50 border-l-4 border-purple-600 p-4 rounded sticky top-20 z-10 shadow-sm">
         <p className="text-purple-900 font-medium text-sm lg:text-base">
-          📊 Total Questions: <span className="font-bold text-lg">{questions.length}</span>
+          📊 Total Questions: <span className="font-bold text-lg">{questions.length}</span> | 
+          <span className="ml-2">📄 Page {currentPage} of {totalPages}</span> |
+          <span className="ml-2">Showing {startIndex + 1}-{Math.min(endIndex, questions.length)}</span>
         </p>
       </div>
 
-      {questions.map((q, qIndex) => (
+      {currentQuestions.map((q, qIndex) => (
         <div key={q.id} className="border-2 border-gray-200 rounded-lg p-6 bg-white hover:shadow-md transition-shadow">
           <div className="flex items-start justify-between mb-4 pb-3 border-b">
             <span className="inline-block bg-purple-100 text-purple-800 text-xs font-semibold px-3 py-1 rounded-full">
-              Question {qIndex + 1}
+              Question {startIndex + qIndex + 1}
             </span>
             <div className="flex items-center space-x-2 text-xs">
               <span className="bg-gray-100 px-2 py-1 rounded">{q.marks} Marks</span>
-              <span className="bg-gray-100 px-2 py-1 rounded">{q.wordLimit} Words</span>
-              <span className="bg-gray-100 px-2 py-1 rounded">{q.timeLimit} Min</span>
+              <span className="bg-gray-100 px-2 py-1 rounded">{q.word_limit ?? q.wordLimit} Words</span>
+              <span className="bg-gray-100 px-2 py-1 rounded">{q.time_limit ?? q.timeLimit} Min</span>
             </div>
           </div>
 
           <div className="mb-4">
             <p className="text-base lg:text-lg font-medium text-gray-900">
-              {q.question}
+              {getQuestionText(q)}
             </p>
           </div>
 
           <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-4">
             <p className="text-sm font-semibold text-blue-900 mb-2">📌 Key Points to Cover:</p>
             <ul className="space-y-1">
-              {q.keyPoints.map((point, index) => (
+              {getKeyPoints(q).map((point, index) => (
                 <li key={index} className="text-sm text-blue-800 flex items-start">
                   <span className="mr-2 font-semibold">{index + 1}.</span>
                   <span>{point}</span>
@@ -625,14 +733,72 @@ function DescriptiveListComponent({ subject }) {
             </ul>
           </div>
 
-          {q.sampleAnswer && (
+          {getSampleAnswer(q) && (
             <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded">
               <p className="text-sm font-semibold text-green-900 mb-2">📝 Sample Answer:</p>
-              <p className="text-sm text-gray-700 whitespace-pre-line">{q.sampleAnswer}</p>
+              <p className="text-sm text-gray-700 whitespace-pre-line">{getSampleAnswer(q)}</p>
             </div>
           )}
         </div>
       ))}
+
+      {/* Pagination Controls */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center space-x-2 mt-8 pb-4">
+          <button
+            onClick={() => goToPage(currentPage - 1)}
+            disabled={currentPage === 1}
+            className={`px-4 py-2 rounded-lg font-medium ${
+              currentPage === 1
+                ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                : 'bg-purple-600 text-white hover:bg-purple-700'
+            }`}
+          >
+            ← Previous
+          </button>
+
+          <div className="flex items-center space-x-1">
+            {[...Array(totalPages)].map((_, index) => {
+              const page = index + 1
+              // Show first page, last page, current page, and pages around current
+              if (
+                page === 1 ||
+                page === totalPages ||
+                (page >= currentPage - 1 && page <= currentPage + 1)
+              ) {
+                return (
+                  <button
+                    key={page}
+                    onClick={() => goToPage(page)}
+                    className={`px-4 py-2 rounded-lg font-medium ${
+                      currentPage === page
+                        ? 'bg-purple-600 text-white'
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    }`}
+                  >
+                    {page}
+                  </button>
+                )
+              } else if (page === currentPage - 2 || page === currentPage + 2) {
+                return <span key={page} className="px-2">...</span>
+              }
+              return null
+            })}
+          </div>
+
+          <button
+            onClick={() => goToPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className={`px-4 py-2 rounded-lg font-medium ${
+              currentPage === totalPages
+                ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                : 'bg-purple-600 text-white hover:bg-purple-700'
+            }`}
+          >
+            Next →
+          </button>
+        </div>
+      )}
     </div>
   )
 }

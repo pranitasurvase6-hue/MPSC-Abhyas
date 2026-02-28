@@ -107,6 +107,80 @@ export const historyDescriptiveBilingual = [
       en: "Freedom Movement",
       mr: "स्वातंत्र्य चळवळ"
     }
+  },
+  {
+    id: 4,
+    question: {
+      en: "Examine the significance of the Indus Valley Civilization and its contribution to Indian culture.",
+      mr: "सिंधू संस्कृतीचे महत्त्व आणि भारतीय संस्कृतीला त्याचे योगदान तपासा."
+    },
+    marks: 15,
+    wordLimit: 250,
+    timeLimit: 15,
+    keyPoints: {
+      en: [
+        "Urban planning and architecture",
+        "Trade and commerce networks",
+        "Script and seals",
+        "Social and economic organization",
+        "Art and craftsmanship",
+        "Religious practices",
+        "Decline and legacy"
+      ],
+      mr: [
+        "शहरी नियोजन आणि वास्तुकला",
+        "व्यापार आणि वाणिज्य जाळे",
+        "लिपी आणि मुहरे",
+        "सामाजिक आणि आर्थिक संघटना",
+        "कला आणि कारागिरी",
+        "धार्मिक पद्धती",
+        "पतन आणि वारसा"
+      ]
+    },
+    difficulty: "Medium",
+    topic: {
+      en: "Ancient India",
+      mr: "प्राचीन भारत"
+    },
+    sampleAnswer: {
+      en: "The Indus Valley Civilization (3300-1300 BCE) was one of the world's earliest urban civilizations...",
+      mr: "सिंधू संस्कृती (इ.स.पू. ३३००-१३००) जगातील सर्वांत प्राचीन शहरी संस्कृतींपैकी एक होती..."
+    }
+  },
+  {
+    id: 5,
+    question: {
+      en: "Discuss the administrative system of the Mauryan Empire under Chandragupta Maurya and Ashoka.",
+      mr: "चंद्रगुप्त मौर्य आणि अशोक यांच्या काळातील मौर्य साम्राज्याची प्रशासकीय व्यवस्था चर्चा करा."
+    },
+    marks: 15,
+    wordLimit: 250,
+    timeLimit: 15,
+    keyPoints: {
+      en: [
+        "Central administration structure",
+        "Provincial and local administration",
+        "Revenue system and taxation",
+        "Military organization",
+        "Judicial system",
+        "Ashoka's Dhamma and its implementation",
+        "Comparison with modern administrative systems"
+      ],
+      mr: [
+        "केंद्रीय प्रशासन रचना",
+        "प्रांतीय आणि स्थानिक प्रशासन",
+        "महसूल व्यवस्था आणि कर",
+        "लष्करी संघटना",
+        "न्यायव्यवस्था",
+        "अशोकाचा धम्म आणि अंमलबजावणी",
+        "आधुनिक प्रशासन व्यवस्थेशी तुलना"
+      ]
+    },
+    difficulty: "Hard",
+    topic: {
+      en: "Ancient India",
+      mr: "प्राचीन भारत"
+    }
   }
 ]
 

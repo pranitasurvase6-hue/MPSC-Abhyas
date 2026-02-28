@@ -15,6 +15,7 @@ class Subject(Base):
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     
     questions = relationship("Question", back_populates="subject")
+    descriptive_questions = relationship("DescriptiveQuestion", back_populates="subject")
 
 class Question(Base):
     __tablename__ = "questions"
@@ -35,3 +36,26 @@ class Question(Base):
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     
     subject = relationship("Subject", back_populates="questions")
+
+
+class DescriptiveQuestion(Base):
+    __tablename__ = "descriptive_questions"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    subject_id = Column(Integer, ForeignKey("subjects.id"), nullable=False)
+    question = Column(Text, nullable=False)
+    question_mr = Column(Text)
+    key_points = Column(JSON, nullable=False)  # {"en": [...], "mr": [...]}
+    marks = Column(Integer, default=15)
+    word_limit = Column(Integer, default=250)
+    time_limit = Column(Integer, default=15)  # minutes
+    topic = Column(String(100))
+    topic_mr = Column(String(100))
+    sample_answer = Column(Text)
+    sample_answer_mr = Column(Text)
+    difficulty = Column(String(20), default="medium")
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
+    
+    subject = relationship("Subject", back_populates="descriptive_questions")
