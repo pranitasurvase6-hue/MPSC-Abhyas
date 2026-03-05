@@ -1,0 +1,31 @@
+.abhyas-logo {
+  font-family: 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #1f2f4a;
+  margin: 0;
+  line-height: 1;
+}
+
+.abhyas-tagline {
+  font-family: 'Times New Roman', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #1f2f4a;
+  font-style: italic;
+  margin: 0;
+  margin-top: 2px;
+}
+
+/* Desktop sizes */
+@media (min-width: 1024px) {
+  .abhyas-logo {
+    font-size: 40px;
+  }
+  
+  .abhyas-tagline {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+}

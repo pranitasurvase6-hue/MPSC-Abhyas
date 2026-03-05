@@ -9,7 +9,7 @@ from app.schemas.question import (
     DescriptiveQuestionCreate, DescriptiveQuestionUpdate, DescriptiveQuestion as DescriptiveQuestionSchema,
     DescriptiveQuestionList
 )
-from app.services.ai_service import generate_answer_and_explanation, generate_bulk_answers
+# Removed old AI imports - now in separate ai.py endpoint
 from pydantic import BaseModel
 
 router = APIRouter()

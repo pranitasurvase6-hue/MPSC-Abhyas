@@ -12,9 +12,6 @@ pytest==7.4.4
 httpx==0.26.0
 psycopg2-binary==2.9.9
 
-# Optional: For AI features
-# openai==1.10.0
-# langchain==0.1.0
-
-# Groq AI (Free and Fast)
+# AI Integration (Using REST API)
+requests==2.31.0
 groq==0.4.1

@@ -9,6 +9,11 @@ import currentAffairsMCQs from './mcqs/current-affairs'
 import csatMCQs from './mcqs/csat'
 import ancientHistoryMCQs from './mcqs/ancient-history'
 
+// Maharashtra Specific MCQs
+import maharashtraGeographyMCQs from './mcqs/maharashtra-geography'
+import maharashtraHistoryMCQs from './mcqs/maharashtra-history'
+import marathiLanguageMCQs from './mcqs/marathi-language'
+
 // Descriptive - Bilingual (like MCQs)
 import historyDescriptiveBilingual from './descriptive/history-bilingual'
 import scienceDescriptiveBilingual from './descriptive/science-bilingual'
@@ -30,6 +35,13 @@ export const mcqData = {
   'Environment': environmentMCQs,
   'Current Affairs': currentAffairsMCQs,
   'CSAT': csatMCQs,
+}
+
+// Maharashtra Specific Subjects (for MPSC)
+export const maharashtraMCQData = {
+  'Maharashtra Geography': maharashtraGeographyMCQs,
+  'Maharashtra History': maharashtraHistoryMCQs,
+  'Marathi Language': marathiLanguageMCQs,
 }
 
 export const descriptiveData = {

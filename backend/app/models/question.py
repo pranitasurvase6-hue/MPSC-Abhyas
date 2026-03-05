@@ -21,7 +21,7 @@ class Question(Base):
     __tablename__ = "questions"
     
     id = Column(Integer, primary_key=True, index=True)
-    subject_id = Column(Integer, ForeignKey("subjects.id"), nullable=False)
+    subject_id = Column(Integer, ForeignKey("subjects.id"), nullable=False, index=True)  # Index for faster filtering
     question = Column(Text, nullable=False)
     question_mr = Column(Text)  # Marathi question
     options = Column(JSON, nullable=False)  # Array of options
@@ -31,7 +31,7 @@ class Question(Base):
     explanation_mr = Column(Text)  # Marathi explanation
     difficulty = Column(String(20), default="medium")  # easy, medium, hard
     is_bilingual = Column(Boolean, default=False)
-    is_active = Column(Boolean, default=True)
+    is_active = Column(Boolean, default=True, index=True)  # Index for faster filtering
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     

@@ -33,6 +33,30 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Public Sans', sans-serif;
+    font-size: 17.33px;
+  }
+  
+  /* Headings with proper hierarchy */
+  h1 {
+    font-size: 32px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  h3 {
+    font-size: 24px;
+  }
+  h4 {
+    font-size: 20px;
+  }
+  h5, h6 {
+    font-size: 18px;
+  }
+  
+  /* Bold text stays same as body */
+  strong, b, .font-bold {
+    font-size: inherit;
+    font-weight: 600;
   }
 }

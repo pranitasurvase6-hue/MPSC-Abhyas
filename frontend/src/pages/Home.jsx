@@ -5,8 +5,8 @@ export default function Home() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    // Redirect to upload page immediately
-    navigate('/upload', { replace: true })
+    // Redirect to practice-hub page immediately
+    navigate('/practice-hub', { replace: true })
   }, [navigate])
 
   return (
