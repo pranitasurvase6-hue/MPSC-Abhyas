@@ -109,13 +109,24 @@ export default function Navbar() {
                     </button>
                     {expandedExam === 'SSC' && (
                       <div className="bg-green-50 py-1">
+                        <Link to="/previous-papers/ssc/cgl-2025-sep12-shift1" onClick={() => setPapersDropdownOpen(false)}>
+                          <button className="w-full text-left px-8 py-2 hover:bg-green-100 text-sm">
+                            <div className="font-medium text-gray-700">CGL 2025 (12 Sep - Shift 1)</div>
+                            <div className="text-xs text-gray-500">30 Questions</div>
+                          </button>
+                        </Link>
                         <Link to="/previous-papers/ssc/cgl-2023" onClick={() => setPapersDropdownOpen(false)}>
                           <button className="w-full text-left px-8 py-2 hover:bg-green-100 text-sm">
                             <div className="font-medium text-gray-700">CGL 2023</div>
-                            <div className="text-xs text-gray-500">50 Questions</div>
+                            <div className="text-xs text-gray-500">10 Questions</div>
                           </button>
                         </Link>
-                        <div className="px-8 py-2 text-xs text-gray-400">More coming soon...</div>
+                        <Link to="/previous-papers/ssc/chsl-2023" onClick={() => setPapersDropdownOpen(false)}>
+                          <button className="w-full text-left px-8 py-2 hover:bg-green-100 text-sm">
+                            <div className="font-medium text-gray-700">CHSL 2023</div>
+                            <div className="text-xs text-gray-500">5 Questions</div>
+                          </button>
+                        </Link>
                       </div>
                     )}
                   </div>
@@ -273,9 +284,19 @@ export default function Navbar() {
                   <div className="px-3 py-2 text-sm font-bold text-[#1f2f4a] bg-green-50 border-l-4 border-green-600">
                     📝 SSC
                   </div>
+                  <Link to="/previous-papers/ssc/cgl-2025-sep12-shift1" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
+                    <button className="w-full text-left px-6 py-2 hover:bg-green-50 transition-colors text-sm text-gray-700">
+                      • CGL 2025 (12 Sep - Shift 1) - 30 Qs
+                    </button>
+                  </Link>
                   <Link to="/previous-papers/ssc/cgl-2023" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
+                    <button className="w-full text-left px-6 py-2 hover:bg-green-50 transition-colors text-sm text-gray-700">
+                      • CGL 2023 (10 Qs)
+                    </button>
+                  </Link>
+                  <Link to="/previous-papers/ssc/chsl-2023" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
                     <button className="w-full text-left px-6 py-2 hover:bg-green-50 transition-colors text-sm text-gray-700 border-b border-gray-200">
-                      • CGL 2023 (50 Qs)
+                      • CHSL 2023 (5 Qs)
                     </button>
                   </Link>
                   

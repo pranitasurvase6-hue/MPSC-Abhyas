@@ -7,12 +7,14 @@ import historyMCQsBilingual from '../data/mcqs/history-bilingual'
 import modernIndiaMCQs from '../data/mcqs/modern-india'
 import ancientHistoryMCQs from '../data/mcqs/ancient-history'
 import geographyMCQs from '../data/mcqs/geography'
+import polityMCQs from '../data/mcqs/polity'
 import { useLanguage } from '../context/LanguageContext'
 import axios from 'axios'
 
 console.log('PracticeHub loaded')
 console.log('Geography MCQs:', geographyMCQs?.length || 0)
 console.log('Modern India MCQs:', modernIndiaMCQs?.length || 0)
+console.log('Polity MCQs:', polityMCQs?.length || 0)
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
 
@@ -197,6 +199,8 @@ function MCQListComponent({ subject }) {
         localQuestions = ancientHistoryMCQs
       } else if (subject === 'Geography') {
         localQuestions = geographyMCQs
+      } else if (subject === 'Polity') {
+        localQuestions = polityMCQs
       } else if (maharashtraMCQData[subject]) {
         // Maharashtra specific subjects
         localQuestions = maharashtraMCQData[subject]

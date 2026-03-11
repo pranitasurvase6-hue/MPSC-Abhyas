@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import mpscPrelims2025 from '../data/previous-papers/mpsc/prelims-2025';
 import mpscGroupBPrelims2025 from '../data/previous-papers/mpsc/group-b-prelims-2025';
 import sscCGL2023 from '../data/previous-papers/ssc/cgl-2023';
+import sscCGL2025Sep12 from '../data/previous-papers/ssc/cgl-2025-sep12-shift1';
 
 const paperData = {
   'mpsc': {
@@ -35,6 +36,11 @@ const paperData = {
     'cgl-2023': {
       title: 'SSC CGL 2023',
       questions: sscCGL2023,
+      bilingual: false
+    },
+    'cgl-2025-sep12-shift1': {
+      title: 'SSC CGL 2025 (12 Sep - Shift 1)',
+      questions: sscCGL2025Sep12,
       bilingual: false
     }
   }
@@ -240,7 +246,7 @@ export default function PreviousPapers() {
                     Q{index + 1}
                   </span>
                   <div className="flex-1">
-                    <div className="text-base leading-relaxed">
+                    <div className="text-base leading-relaxed whitespace-pre-line">
                       {getQuestionText(q)}
                     </div>
                     {/* Question Image Display */}

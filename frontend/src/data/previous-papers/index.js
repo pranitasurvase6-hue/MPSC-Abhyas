@@ -2,6 +2,8 @@
 import mpscPrelims2023 from './mpsc/prelims-2023';
 import mpscPrelims2025 from './mpsc/prelims-2025';
 import sscCGL2023 from './ssc/cgl-2023';
+import sscCHSL2023 from './ssc/chsl-2023';
+import sscCGL2025Sep12 from './ssc/cgl-2025-sep12-shift1';
 
 export const previousYearPapers = {
   'MPSC': {
@@ -9,7 +11,9 @@ export const previousYearPapers = {
     'Prelims 2025': mpscPrelims2025
   },
   'SSC': {
-    'CGL 2023': sscCGL2023
+    'CGL 2023': sscCGL2023,
+    'CGL 2025 (12 Sep - Shift 1)': sscCGL2025Sep12,
+    'CHSL 2023': sscCHSL2023
   }
 };
 
