@@ -23,6 +23,9 @@ export default function AdminBulkImport() {
     'Environment': 9,
     'Current Affairs': 10,
     'CSAT': 11,
+    'Maharashtra Geography': 12,
+    'Maharashtra History': 13,
+    'Marathi Language': 14,
     // Additional mappings for common variations
     'Education History': 2,
     'Literature': 2,
@@ -32,28 +35,22 @@ export default function AdminBulkImport() {
     'Economic History': 2,
     'Constitutional History': 2,
     'Political History': 2,
-    // Geography variations
     'Physical Geography': 5,
     'Human Geography': 5,
     'Indian Geography': 5,
     'World Geography': 5,
     'Economic Geography': 5,
-    // Polity variations
     'Indian Polity': 6,
     'Constitution': 6,
     'Governance': 6,
-    // Economy variations
     'Indian Economy': 7,
     'Economic Development': 7,
-    // Science variations
     'General Science': 8,
     'Physics': 8,
     'Chemistry': 8,
     'Biology': 8,
-    // Environment variations
     'Ecology': 9,
     'Environmental Science': 9,
-    // Current Affairs variations
     'National Affairs': 10,
     'International Affairs': 10
   });
@@ -150,6 +147,24 @@ export default function AdminBulkImport() {
              combinedText.includes('aptitude') ||
              topicText.includes('सीसॅट')) {
       subjectId = 11; // CSAT
+    }
+    // Maharashtra Geography
+    else if (combinedText.includes('maharashtra geography') ||
+             combinedText.includes('maharashtra geo') ||
+             topicText.includes('महाराष्ट्र भूगोल')) {
+      subjectId = 12;
+    }
+    // Maharashtra History
+    else if (combinedText.includes('maharashtra history') ||
+             combinedText.includes('maharashtra itihas') ||
+             topicText.includes('महाराष्ट्र इतिहास')) {
+      subjectId = 13;
+    }
+    // Marathi Language
+    else if (combinedText.includes('marathi language') ||
+             combinedText.includes('marathi grammar') ||
+             topicText.includes('मराठी भाषा')) {
+      subjectId = 14;
     } 
     // General History (fallback)
     else if (combinedText.includes('history') && 
@@ -471,6 +486,9 @@ export default function AdminBulkImport() {
                 <option value={9}>Environment</option>
                 <option value={10}>Current Affairs</option>
                 <option value={11}>CSAT</option>
+                <option value={12}>Maharashtra Geography</option>
+                <option value={13}>Maharashtra History</option>
+                <option value={14}>Marathi Language</option>
               </select>
               <p className="text-xs text-gray-600 mt-2">
                 💡 System will try to auto-detect subject from topic/question. This is fallback.

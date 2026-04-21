@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, Menu, Languages, ChevronDown, Sparkles, FileText } from 'lucide-react'
+import { BookOpen, Menu, Languages, ChevronDown, FileText } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { useState } from 'react'
-import logo from '../assets/images/logo.png'
 import sidelogo2 from '../assets/images/sidelogo2.png'
 import './Navbar.css'
 
@@ -11,7 +10,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [langDropdownOpen, setLangDropdownOpen] = useState(false)
   const [papersDropdownOpen, setPapersDropdownOpen] = useState(false)
-  const [expandedExam, setExpandedExam] = useState(null) // Track which exam is expanded
+  const [expandedExam, setExpandedExam] = useState(null)
 
   const getLanguageLabel = () => {
     if (displayMode === 'both') return 'EN + मराठी'
@@ -56,8 +55,7 @@ export default function Navbar() {
             </Link>
 
             {/* Previous Year Papers Dropdown */}
-            <div className="relative group">
-              <button
+            <div className="relative group">              <button
                 onClick={() => setPapersDropdownOpen(!papersDropdownOpen)}
                 className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
               >
@@ -80,121 +78,33 @@ export default function Navbar() {
                     </button>
                     {expandedExam === 'MPSC' && (
                       <div className="bg-blue-50 py-1">
-                        <Link to="/previous-papers/mpsc/prelims-2025" onClick={() => setPapersDropdownOpen(false)}>
-                          <button className="w-full text-left px-8 py-2 hover:bg-blue-100 text-sm">
-                            <div className="font-medium text-gray-700">Prelims 2025</div>
-                            <div className="text-xs text-gray-500">100 Questions</div>
-                          </button>
-                        </Link>
+                        <div className="px-8 py-2 text-xs text-gray-400 italic">Group A - Prelims 2025 — Coming Soon</div>
                         <Link to="/previous-papers/mpsc/group-b-prelims-2025" onClick={() => setPapersDropdownOpen(false)}>
                           <button className="w-full text-left px-8 py-2 hover:bg-blue-100 text-sm">
-                            <div className="font-medium text-gray-700">Group-B Prelims 2025</div>
+                            <div className="font-medium text-gray-700">Group B - Prelims 2025</div>
                             <div className="text-xs text-gray-500">100 Questions</div>
                           </button>
                         </Link>
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="border-t border-gray-200 my-1"></div>
-                  
-                  {/* SSC */}
-                  <div>
-                    <button
-                      onClick={() => setExpandedExam(expandedExam === 'SSC' ? null : 'SSC')}
-                      className="w-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-green-50 flex items-center justify-between"
-                    >
-                      <span>📝 SSC</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${expandedExam === 'SSC' ? 'rotate-180' : ''}`} />
-                    </button>
-                    {expandedExam === 'SSC' && (
-                      <div className="bg-green-50 py-1">
-                        <Link to="/previous-papers/ssc/cgl-2025-sep12-shift1" onClick={() => setPapersDropdownOpen(false)}>
-                          <button className="w-full text-left px-8 py-2 hover:bg-green-100 text-sm">
-                            <div className="font-medium text-gray-700">CGL 2025 (12 Sep - Shift 1)</div>
-                            <div className="text-xs text-gray-500">30 Questions</div>
+                        <Link to="/previous-papers/mpsc/prelims-2025" onClick={() => setPapersDropdownOpen(false)}>
+                          <button className="w-full text-left px-8 py-2 hover:bg-blue-100 text-sm">
+                            <div className="font-medium text-gray-700">Group C - Prelims 2025</div>
+                            <div className="text-xs text-gray-500">100 Questions</div>
                           </button>
                         </Link>
-                        <Link to="/previous-papers/ssc/cgl-2023" onClick={() => setPapersDropdownOpen(false)}>
-                          <button className="w-full text-left px-8 py-2 hover:bg-green-100 text-sm">
-                            <div className="font-medium text-gray-700">CGL 2023</div>
-                            <div className="text-xs text-gray-500">10 Questions</div>
-                          </button>
-                        </Link>
-                        <Link to="/previous-papers/ssc/chsl-2023" onClick={() => setPapersDropdownOpen(false)}>
-                          <button className="w-full text-left px-8 py-2 hover:bg-green-100 text-sm">
-                            <div className="font-medium text-gray-700">CHSL 2023</div>
-                            <div className="text-xs text-gray-500">5 Questions</div>
+                        <Link to="/previous-papers/mpsc/civil-services-prelims-2025-paper1" onClick={() => setPapersDropdownOpen(false)}>
+                          <button className="w-full text-left px-8 py-2 hover:bg-blue-100 text-sm">
+                            <div className="font-medium text-gray-700">Civil Services Prelims 2025 - Paper 1</div>
+                            <div className="text-xs text-gray-500">Real Paper • 08 Nov 2025</div>
                           </button>
                         </Link>
                       </div>
                     )}
                   </div>
                   
-                  <div className="border-t border-gray-200 my-1"></div>
-                  
-                  {/* RRB */}
-                  <div>
-                    <button
-                      onClick={() => setExpandedExam(expandedExam === 'RRB' ? null : 'RRB')}
-                      className="w-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-orange-50 flex items-center justify-between"
-                    >
-                      <span>🚂 RRB</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${expandedExam === 'RRB' ? 'rotate-180' : ''}`} />
-                    </button>
-                    {expandedExam === 'RRB' && (
-                      <div className="bg-orange-50 py-1">
-                        <div className="px-8 py-4 text-center text-sm text-gray-400">Coming soon...</div>
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="border-t border-gray-200 my-1"></div>
-                  
-                  {/* Banking */}
-                  <div>
-                    <button
-                      onClick={() => setExpandedExam(expandedExam === 'Banking' ? null : 'Banking')}
-                      className="w-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-purple-50 flex items-center justify-between"
-                    >
-                      <span>🏦 Banking</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${expandedExam === 'Banking' ? 'rotate-180' : ''}`} />
-                    </button>
-                    {expandedExam === 'Banking' && (
-                      <div className="bg-purple-50 py-1">
-                        <div className="px-8 py-4 text-center text-sm text-gray-400">Coming soon...</div>
-                      </div>
-                    )}
-                  </div>
-                  
-                  <div className="border-t border-gray-200 my-1"></div>
-                  
-                  {/* UPSC */}
-                  <div>
-                    <button
-                      onClick={() => setExpandedExam(expandedExam === 'UPSC' ? null : 'UPSC')}
-                      className="w-full px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-red-50 flex items-center justify-between"
-                    >
-                      <span>🎓 UPSC</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${expandedExam === 'UPSC' ? 'rotate-180' : ''}`} />
-                    </button>
-                    {expandedExam === 'UPSC' && (
-                      <div className="bg-red-50 py-1">
-                        <div className="px-8 py-4 text-center text-sm text-gray-400">Coming soon...</div>
-                      </div>
-                    )}
-                  </div>
                   
                 </div>
               )}
             </div>
-
-            <Link to="/instant-help">
-              <button className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-                <Sparkles className="w-4 h-4" />
-                <span>Instant Help</span>
-              </button>
-            </Link>
 
             {/* Language Dropdown */}
             <div className="relative">
@@ -252,8 +162,7 @@ export default function Navbar() {
             </Link>
 
             {/* Previous Year Papers Dropdown Mobile */}
-            <div className="w-full">
-              <button
+            <div className="w-full">              <button
                 onClick={() => setPapersDropdownOpen(!papersDropdownOpen)}
                 className="w-full flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
               >
@@ -271,52 +180,22 @@ export default function Navbar() {
                   </div>
                   <Link to="/previous-papers/mpsc/prelims-2025" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
                     <button className="w-full text-left px-6 py-2 hover:bg-blue-50 transition-colors text-sm text-gray-700">
-                      • Prelims 2025 (100 Qs)
+                      • Group C - Prelims 2025 (100 Qs)
                     </button>
                   </Link>
                   <Link to="/previous-papers/mpsc/group-b-prelims-2025" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
+                    <button className="w-full text-left px-6 py-2 hover:bg-blue-50 transition-colors text-sm text-gray-700">
+                      • Group B - Prelims 2025 (100 Qs)
+                    </button>
+                  </Link>
+                  <Link to="/previous-papers/mpsc/civil-services-prelims-2025-paper1" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
                     <button className="w-full text-left px-6 py-2 hover:bg-blue-50 transition-colors text-sm text-gray-700 border-b border-gray-200">
-                      • Group-B Prelims 2025 (100 Qs)
+                      • Civil Services Prelims 2025 - Paper 1
                     </button>
                   </Link>
-                  
-                  {/* SSC Section */}
-                  <div className="px-3 py-2 text-sm font-bold text-[#1f2f4a] bg-green-50 border-l-4 border-green-600">
-                    📝 SSC
-                  </div>
-                  <Link to="/previous-papers/ssc/cgl-2025-sep12-shift1" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
-                    <button className="w-full text-left px-6 py-2 hover:bg-green-50 transition-colors text-sm text-gray-700">
-                      • CGL 2025 (12 Sep - Shift 1) - 30 Qs
-                    </button>
-                  </Link>
-                  <Link to="/previous-papers/ssc/cgl-2023" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
-                    <button className="w-full text-left px-6 py-2 hover:bg-green-50 transition-colors text-sm text-gray-700">
-                      • CGL 2023 (10 Qs)
-                    </button>
-                  </Link>
-                  <Link to="/previous-papers/ssc/chsl-2023" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
-                    <button className="w-full text-left px-6 py-2 hover:bg-green-50 transition-colors text-sm text-gray-700 border-b border-gray-200">
-                      • CHSL 2023 (5 Qs)
-                    </button>
-                  </Link>
-                  
-                  {/* RRB Section */}
-                  <div className="px-3 py-2 text-sm font-bold text-[#1f2f4a] bg-orange-50 border-l-4 border-orange-600">
-                    🚂 RRB
-                  </div>
-                  <div className="px-6 py-2 text-xs text-gray-400 italic">
-                    Coming soon...
-                  </div>
                 </div>
               )}
             </div>
-
-            <Link to="/instant-help" onClick={() => setMobileMenuOpen(false)}>
-              <button className="w-full flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-                <Sparkles className="w-4 h-4" />
-                <span>Instant Help</span>
-              </button>
-            </Link>
 
             {/* Language Dropdown Mobile */}
             <div className="w-full">

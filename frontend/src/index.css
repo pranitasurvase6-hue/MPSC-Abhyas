@@ -60,3 +60,11 @@
     font-weight: 600;
   }
 }
+
+/* Prevent copying question content */
+.no-copy {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

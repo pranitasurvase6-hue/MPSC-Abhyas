@@ -1,11 +1,11 @@
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import { useLanguage } from '../context/LanguageContext';
+import mpscCivilServicesPrelims2025Paper1 from '../data/previous-papers/mpsc/civil-services-prelims-2025-paper1';
 import mpscPrelims2025 from '../data/previous-papers/mpsc/prelims-2025';
 import mpscGroupBPrelims2025 from '../data/previous-papers/mpsc/group-b-prelims-2025';
-import sscCGL2023 from '../data/previous-papers/ssc/cgl-2023';
-import sscCGL2025Sep12 from '../data/previous-papers/ssc/cgl-2025-sep12-shift1';
 
 const paperData = {
   'mpsc': {
@@ -30,20 +30,21 @@ const paperData = {
         warning: mpscGroupBPrelims2025.instructions.warning
       },
       bilingual: true
-    }
-  },
-  'ssc': {
-    'cgl-2023': {
-      title: 'SSC CGL 2023',
-      questions: sscCGL2023,
-      bilingual: false
     },
-    'cgl-2025-sep12-shift1': {
-      title: 'SSC CGL 2025 (12 Sep - Shift 1)',
-      questions: sscCGL2025Sep12,
-      bilingual: false
-    }
-  }
+    'civil-services-prelims-2025-paper1': {
+      title: 'MPSC Civil Services Prelims 2025 - Paper 1',
+      questions: mpscCivilServicesPrelims2025Paper1.questions,
+      examInfo: mpscCivilServicesPrelims2025Paper1.examInfo,
+      instructions: mpscCivilServicesPrelims2025Paper1.instructions
+        ? {
+            mr: mpscCivilServicesPrelims2025Paper1.instructions.marathi,
+            en: mpscCivilServicesPrelims2025Paper1.instructions.english,
+            warning: mpscCivilServicesPrelims2025Paper1.instructions.warning,
+          }
+        : null,
+      bilingual: true
+    },
+  },
 };
 
 export default function PreviousPapers() {
@@ -52,15 +53,29 @@ export default function PreviousPapers() {
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [showExplanations, setShowExplanations] = useState({});
   const [showInstructions, setShowInstructions] = useState(true);
-  
-  console.log('Exam:', exam, 'Paper:', paper);
-  console.log('Paper Data:', paperData);
-  
+
+  // Block copy/cut/selectall on this page
+  useEffect(() => {
+    const block = (e) => e.preventDefault();
+    const blockKeys = (e) => {
+      if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener('copy', block);
+    document.addEventListener('cut', block);
+    document.addEventListener('selectstart', block);
+    document.addEventListener('keydown', blockKeys);
+    return () => {
+      document.removeEventListener('copy', block);
+      document.removeEventListener('cut', block);
+      document.removeEventListener('selectstart', block);
+      document.removeEventListener('keydown', blockKeys);
+    };
+  }, []);
+
   const paperInfo = paperData[exam]?.[paper];
-  
-  console.log('Paper Info:', paperInfo);
-  console.log('Questions:', paperInfo?.questions?.length);
-  
+
   if (!paperInfo) {
     return (
       <div className="min-h-screen bg-gray-50">
@@ -84,6 +99,13 @@ export default function PreviousPapers() {
         <div className="space-y-2">
           <p className="text-gray-900">{q.questionEn}</p>
           <p className="text-gray-700 leading-relaxed">{q.questionMr}</p>
+          {q.questionImage && (
+            <img
+              src={q.questionImage}
+              alt={`Question ${q.id} diagram`}
+              className="mt-2 max-w-full rounded border border-gray-200"
+            />
+          )}
         </div>
       );
     }
@@ -151,9 +173,35 @@ export default function PreviousPapers() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>{title} | Abhyas - MPSC Previous Year Papers</title>
+        <meta name="description" content={`Solve ${title} questions online with answers and explanations in Marathi and English. Free MPSC previous year paper practice on Abhyas.`} />
+        <meta name="keywords" content={`${title}, MPSC previous papers, MPSC question paper 2025, Maharashtra Civil Services exam paper`} />
+        <link rel="canonical" href={`https://abhyas.in/previous-papers/${exam}/${paper}`} />
+      </Helmet>
       <Navbar />
       
       <div className="container mx-auto px-4 py-6">
+        {/* Source Attribution Banner for MPSC papers */}
+        {exam === 'mpsc' && (
+          <div className="bg-blue-50 border-2 border-blue-300 rounded-lg p-4 mb-4 text-center">
+            <p className="text-sm font-semibold text-blue-900">
+              📋 Source: Maharashtra Public Service Commission (MPSC) — Official Question Paper
+            </p>
+            <p className="text-xs text-blue-700 mt-1">
+              © महाराष्ट्र लोकसेवा आयोग | Questions reproduced from official MPSC exam papers for educational/practice purposes only.
+            </p>
+            <a
+              href="https://mpsc.gov.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-blue-600 underline mt-1 inline-block hover:text-blue-800"
+            >
+              mpsc.gov.in
+            </a>
+          </div>
+        )}
+
         {/* Paper Header - Actual Paper Style */}
         <div className="bg-white rounded-lg shadow-sm p-6 mb-4 border-2 border-gray-300">
           <div className="text-center border-b-2 border-gray-300 pb-4 mb-4">
@@ -237,9 +285,22 @@ export default function PreviousPapers() {
             const showExplanation = showExplanations[questionId];
             const isAnswered = selectedAnswer !== undefined;
             const optionsArray = getOptionsArray(q);
-            
+            // Calculate correctIdx once at question level (not inside options map)
+            const correctIdx = q.correctAnswer > optionsArray.length - 1 ? q.correctAnswer - 1 : q.correctAnswer;
             return (
-              <div key={questionId} className="border-2 border-gray-300 rounded-lg p-5 bg-white shadow-sm">
+              <div
+                key={questionId}
+                className="no-copy border-2 border-gray-300 rounded-lg p-5 bg-white shadow-sm"
+                style={{ userSelect: 'none', WebkitUserSelect: 'none' }}
+                onCopy={(e) => e.preventDefault()}
+                onCut={(e) => e.preventDefault()}
+                onContextMenu={(e) => e.preventDefault()}
+                onKeyDown={(e) => {
+                  if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'a' || e.key === 'x')) {
+                    e.preventDefault();
+                  }
+                }}
+              >
                 {/* Question Header - Paper Style */}
                 <div className="flex items-start gap-3 mb-4 pb-3 border-b border-gray-200">
                   <span className="inline-block bg-[#1f2f4a] text-white text-sm font-bold px-3 py-1.5 rounded min-w-[50px] text-center">
@@ -274,7 +335,7 @@ export default function PreviousPapers() {
                 {/* Options - Paper Style */}
                 <div className="space-y-2 mb-4">
                   {optionsArray.map((_, optIndex) => {
-                    const isCorrect = optIndex === (q.correctAnswer - 1); // Adjust for 1-based indexing
+                    const isCorrect = optIndex === correctIdx;
                     const isSelected = selectedAnswer === optIndex;
                     const showResult = isAnswered;
                     const optionLabel = ['A', 'B', 'C', 'D'][optIndex];
@@ -321,14 +382,14 @@ export default function PreviousPapers() {
                 {/* Explanation */}
                 {showExplanation && (
                   <div className={`border-l-4 p-3 rounded ${
-                    selectedAnswer === q.correctAnswer
+                    selectedAnswer === correctIdx
                       ? 'bg-green-50 border-green-500'
                       : 'bg-red-50 border-red-500'
                   }`}>
                     <p className={`text-xs font-semibold mb-1 ${
-                      selectedAnswer === q.correctAnswer ? 'text-green-900' : 'text-red-900'
+                      selectedAnswer === correctIdx ? 'text-green-900' : 'text-red-900'
                     }`}>
-                      {selectedAnswer === q.correctAnswer ? '✅ Correct!' : '❌ Incorrect'} • Answer: {String.fromCharCode(65 + q.correctAnswer)}
+                      {selectedAnswer === correctIdx ? '✅ Correct!' : '❌ Incorrect'} • Answer: {String.fromCharCode(65 + correctIdx)}
                     </p>
                     <p className="text-xs font-semibold text-gray-800 mb-1">Explanation:</p>
                     <div className="text-xs text-gray-700">

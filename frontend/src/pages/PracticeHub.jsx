@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Helmet } from 'react-helmet-async'
 import Navbar from '../components/Navbar'
 import SubjectSidebar from '../components/SubjectSidebar'
 import { BookOpen, FileText, ArrowUp } from 'lucide-react'
@@ -31,6 +32,26 @@ export default function PracticeHub() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Block copy/cut/select on this page
+  useEffect(() => {
+    const block = (e) => e.preventDefault()
+    const blockKeys = (e) => {
+      if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a', 'u'].includes(e.key.toLowerCase())) {
+        e.preventDefault()
+      }
+    }
+    document.addEventListener('copy', block)
+    document.addEventListener('cut', block)
+    document.addEventListener('selectstart', block)
+    document.addEventListener('keydown', blockKeys)
+    return () => {
+      document.removeEventListener('copy', block)
+      document.removeEventListener('cut', block)
+      document.removeEventListener('selectstart', block)
+      document.removeEventListener('keydown', blockKeys)
+    }
+  }, [])
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -52,21 +73,16 @@ export default function PracticeHub() {
     { name: 'Environment', icon: '🌱' },
     { name: 'Current Affairs', icon: '📰' },
     { name: 'CSAT', icon: '🧮' },
-    // Maharashtra Specific Section
-    { 
-      name: 'Maharashtra Special', 
-      icon: '🏛️',
-      isSeparator: true,
-      subTopics: [
-        { name: 'Maharashtra Geography', icon: '🗺️' },
-        { name: 'Maharashtra History', icon: '👑' },
-        { name: 'Marathi Language', icon: '📝' }
-      ]
-    },
   ]
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>MPSC Practice Hub - MCQ & Descriptive Questions | Abhyas</title>
+        <meta name="description" content="Practice MPSC exam questions with MCQs and descriptive answers in Marathi and English. History, Geography, Polity, Economy, Science, Current Affairs for MPSC preparation." />
+        <meta name="keywords" content="MPSC MCQ practice, MPSC questions, Maharashtra Civil Services practice, MPSC History Geography Polity, MPSC preparation online" />
+        <link rel="canonical" href="https://abhyas.in/practice-hub" />
+      </Helmet>
       <Navbar />
       
       <div className="lg:hidden bg-gradient-to-r from-blue-500 to-blue-400 p-4 shadow-md">
@@ -213,14 +229,19 @@ function MCQListComponent({ subject }) {
       // Show local questions immediately - no loading screen
       setAllQuestions(filteredLocal)
       setLoading(false)
+
+      // Maharashtra subjects and CSAT are DB-only, skip local fallback and backend merge
+      const localOnlySubjects = []
+      if (localOnlySubjects.includes(subject)) return
       
       // Then fetch from backend in background and merge silently
       let backendQuestions = []
       try {
         const subjectsRes = await fetch(`${API_URL}/questions/subjects`)
         if (subjectsRes.ok) {
-          const subjects = await subjectsRes.json()
-          const subjectData = subjects.find(s => s.name === subject)
+          const allSubjects = await subjectsRes.json()
+          const subjectData = allSubjects.find(s => s.name === subject)
+          console.log(`🔍 Looking for subject: "${subject}", found:`, subjectData)
           
           if (subjectData) {
             const questionsRes = await fetch(`${API_URL}/questions/questions?subject_id=${subjectData.id}&limit=10000`)
@@ -229,10 +250,18 @@ function MCQListComponent({ subject }) {
               backendQuestions = data.questions || []
               console.log(`✅ Fetched ${backendQuestions.length} questions from backend for ${subject}`)
             }
+          } else {
+            // fallback: try fetching by subject name directly
+            const questionsRes = await fetch(`${API_URL}/questions/questions?subject_name=${encodeURIComponent(subject)}&limit=10000`)
+            if (questionsRes.ok) {
+              const data = await questionsRes.json()
+              backendQuestions = data.questions || []
+              console.log(`✅ Fetched ${backendQuestions.length} questions (by name) for ${subject}`)
+            }
           }
         }
       } catch (err) {
-        console.log('Backend not available, using local data only')
+        console.log('Backend not available, using local data only', err)
       }
       
       // Merge: LOCAL FIRST, then backend
@@ -426,34 +455,48 @@ function MCQListComponent({ subject }) {
     return q.options[index] || ''
   }
 
+  const formatExplanation = (text) => {
+    if (!text) return 'No explanation available'
+    // Split on \n and render each line separately so maths steps show properly
+    const lines = text.split('\n').filter(l => l.trim() !== '')
+    if (lines.length <= 1) return text
+    return (
+      <div className="space-y-1">
+        {lines.map((line, i) => (
+          <p key={i} className="text-base text-gray-700">{line}</p>
+        ))}
+      </div>
+    )
+  }
+
   const getExplanationText = (q) => {
     if (!q) return 'No explanation available'
     
     // Backend bilingual format
     if (q.explanation_mr) {
-      if (displayMode === 'en') return q.explanation || 'No explanation available'
-      if (displayMode === 'mr') return q.explanation_mr
+      if (displayMode === 'en') return formatExplanation(q.explanation || 'No explanation available')
+      if (displayMode === 'mr') return formatExplanation(q.explanation_mr)
       return (
-        <div className="space-y-2">
-          <p>{q.explanation}</p>
-          <p className="text-gray-600">{q.explanation_mr}</p>
+        <div className="space-y-3">
+          <div>{formatExplanation(q.explanation)}</div>
+          <div className="text-gray-600">{formatExplanation(q.explanation_mr)}</div>
         </div>
       )
     }
     
     // Frontend bilingual format
     if (typeof q.explanation === 'object' && q.explanation.en) {
-      if (displayMode === 'en') return q.explanation.en
-      if (displayMode === 'mr') return q.explanation.mr
+      if (displayMode === 'en') return formatExplanation(q.explanation.en)
+      if (displayMode === 'mr') return formatExplanation(q.explanation.mr)
       return (
-        <div className="space-y-2">
-          <p>{q.explanation.en}</p>
-          <p className="text-gray-600">{q.explanation.mr}</p>
+        <div className="space-y-3">
+          <div>{formatExplanation(q.explanation.en)}</div>
+          <div className="text-gray-600">{formatExplanation(q.explanation.mr)}</div>
         </div>
       )
     }
     
-    return q.explanation || 'No explanation available'
+    return formatExplanation(q.explanation || 'No explanation available')
   }
 
   const getCorrectAnswer = (q) => {
@@ -716,7 +759,7 @@ function DescriptiveListComponent({ subject }) {
 
   // Subjects with backend data: fetch from backend; others: use local descriptiveData
   useEffect(() => {
-    const backendSubjects = ['History', 'Modern History', 'Ancient History', 'Medieval History', 'Geography', 'Polity', 'Economy', 'Science', 'Environment', 'Current Affairs', 'CSAT']
+    const backendSubjects = ['History', 'Modern History', 'Ancient History', 'Medieval History', 'Geography', 'Polity', 'Economy', 'Science', 'Environment', 'Current Affairs', 'CSAT', 'Maharashtra Geography', 'Maharashtra History', 'Marathi Language']
     if (backendSubjects.includes(subject)) {
       setLoading(true)
       setCurrentPage(1)

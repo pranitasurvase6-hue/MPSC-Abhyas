@@ -34,6 +34,9 @@ def init_db():
             Subject(name="Environment", name_mr="पर्यावरण", slug="environment", icon="🌱"),
             Subject(name="Current Affairs", name_mr="चालू घडामोडी", slug="current-affairs", icon="📰"),
             Subject(name="CSAT", name_mr="सीसॅट", slug="csat", icon="🧮"),
+            Subject(name="Maharashtra Geography", name_mr="महाराष्ट्र भूगोल", slug="maharashtra-geography", icon="🗺️"),
+            Subject(name="Maharashtra History", name_mr="महाराष्ट्र इतिहास", slug="maharashtra-history", icon="👑"),
+            Subject(name="Marathi Language", name_mr="मराठी भाषा", slug="marathi-language", icon="📝"),
         ]
         
         db.add_all(subjects)
