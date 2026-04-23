@@ -154,44 +154,51 @@ export default function Navbar() {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-2">
-            <Link to="/practice-hub" onClick={() => setMobileMenuOpen(false)}>
-              <button className="w-full flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-                <BookOpen className="w-4 h-4" />
-                <span>Practice Hub</span>
-              </button>
+            <Link
+              to="/practice-hub"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center space-x-2 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Practice Hub</span>
             </Link>
 
-            {/* Previous Year Papers Dropdown Mobile */}
-            <div className="w-full">              <button
+            {/* Previous Year Papers Mobile */}
+            <div className="w-full">
+              <button
                 onClick={() => setPapersDropdownOpen(!papersDropdownOpen)}
-                className="w-full flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                className="w-full flex items-center space-x-2 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>Previous Year Papers</span>
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className={`w-4 h-4 ml-auto transition-transform ${papersDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
-              
+
               {papersDropdownOpen && (
-                <div className="mt-2 bg-white rounded-lg border border-gray-200 overflow-hidden">
-                  
-                  {/* MPSC Section */}
-                  <div className="px-3 py-2 text-sm font-bold text-[#1f2f4a] bg-blue-50 border-l-4 border-[#1f2f4a]">
+                <div className="mt-1 bg-white rounded-lg border border-gray-200 overflow-hidden">
+                  <div className="px-3 py-2 text-xs font-bold text-[#1f2f4a] bg-blue-50 border-l-4 border-[#1f2f4a]">
                     📚 MPSC
                   </div>
-                  <Link to="/previous-papers/mpsc/prelims-2025" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
-                    <button className="w-full text-left px-6 py-2 hover:bg-blue-50 transition-colors text-sm text-gray-700">
-                      • Group C - Prelims 2025 (100 Qs)
-                    </button>
+                  <Link
+                    to="/previous-papers/mpsc/prelims-2025"
+                    onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}
+                    className="block w-full px-6 py-3 hover:bg-blue-50 transition-colors text-sm text-gray-700 border-b border-gray-100"
+                  >
+                    • Group C - Prelims 2025 (100 Qs)
                   </Link>
-                  <Link to="/previous-papers/mpsc/group-b-prelims-2025" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
-                    <button className="w-full text-left px-6 py-2 hover:bg-blue-50 transition-colors text-sm text-gray-700">
-                      • Group B - Prelims 2025 (100 Qs)
-                    </button>
+                  <Link
+                    to="/previous-papers/mpsc/group-b-prelims-2025"
+                    onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}
+                    className="block w-full px-6 py-3 hover:bg-blue-50 transition-colors text-sm text-gray-700 border-b border-gray-100"
+                  >
+                    • Group B - Prelims 2025 (100 Qs)
                   </Link>
-                  <Link to="/previous-papers/mpsc/civil-services-prelims-2025-paper1" onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}>
-                    <button className="w-full text-left px-6 py-2 hover:bg-blue-50 transition-colors text-sm text-gray-700 border-b border-gray-200">
-                      • Civil Services Prelims 2025 - Paper 1
-                    </button>
+                  <Link
+                    to="/previous-papers/mpsc/civil-services-prelims-2025-paper1"
+                    onClick={() => { setPapersDropdownOpen(false); setMobileMenuOpen(false); }}
+                    className="block w-full px-6 py-3 hover:bg-blue-50 transition-colors text-sm text-gray-700"
+                  >
+                    • Civil Services Prelims 2025 - Paper 1
                   </Link>
                 </div>
               )}
@@ -201,33 +208,28 @@ export default function Navbar() {
             <div className="w-full">
               <button
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="w-full flex items-center justify-center space-x-2 px-4 py-2 bg-[#1f2f4a] text-white rounded-lg hover:bg-[#2a3f5f] transition-colors"
+                className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-[#1f2f4a] text-white rounded-lg hover:bg-[#2a3f5f] transition-colors"
               >
                 <Languages className="w-4 h-4" />
                 <span className="text-sm font-medium">{getLanguageLabel()}</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
-              
+
               {langDropdownOpen && (
-                <div className="mt-2 bg-white rounded-lg border border-gray-200 overflow-hidden">
-                  <button
-                    onClick={() => { setDisplayMode('en'); setLangDropdownOpen(false); setMobileMenuOpen(false); }}
-                    className="w-full text-center px-4 py-2 hover:bg-gray-100 transition-colors border-b border-gray-200"
-                  >
-                    English
-                  </button>
-                  <button
-                    onClick={() => { setDisplayMode('mr'); setLangDropdownOpen(false); setMobileMenuOpen(false); }}
-                    className="w-full text-center px-4 py-2 hover:bg-gray-100 transition-colors border-b border-gray-200"
-                  >
-                    मराठी
-                  </button>
-                  <button
-                    onClick={() => { setDisplayMode('both'); setLangDropdownOpen(false); setMobileMenuOpen(false); }}
-                    className="w-full text-center px-4 py-2 hover:bg-gray-100 transition-colors"
-                  >
-                    EN + मराठी
-                  </button>
+                <div className="mt-1 bg-white rounded-lg border border-gray-200 overflow-hidden">
+                  {[
+                    { label: 'English', value: 'en' },
+                    { label: 'मराठी', value: 'mr' },
+                    { label: 'EN + मराठी', value: 'both' },
+                  ].map(({ label, value }) => (
+                    <button
+                      key={value}
+                      onClick={() => { setDisplayMode(value); setLangDropdownOpen(false); setMobileMenuOpen(false); }}
+                      className="w-full text-center px-4 py-3 hover:bg-gray-100 transition-colors border-b border-gray-100 last:border-0"
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>

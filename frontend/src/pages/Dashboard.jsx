@@ -18,7 +18,7 @@ export default function Dashboard() {
         <h1 className="text-3xl font-bold text-gray-900 mb-8">Dashboard</h1>
         
         {/* Stats Grid */}
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {stats.map((stat, index) => (
             <div key={index} className="bg-white rounded-lg shadow p-6">
               <div className="flex items-center justify-between">
@@ -35,7 +35,7 @@ export default function Dashboard() {
         {/* Quick Actions */}
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link to="/upload">
               <Button className="w-full justify-start">
                 <Upload className="w-5 h-5 mr-2" />

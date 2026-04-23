@@ -80,7 +80,7 @@ export default function PracticeHub() {
       <Helmet>
         <title>MPSC Practice Hub - MCQ & Descriptive Questions | Abhyas</title>
         <meta name="description" content="Practice MPSC exam questions with MCQs and descriptive answers in Marathi and English. History, Geography, Polity, Economy, Science, Current Affairs for MPSC preparation." />
-        <meta name="keywords" content="MPSC MCQ practice, MPSC questions, Maharashtra Civil Services practice, MPSC History Geography Polity, MPSC preparation online" />
+        <meta name="keywords" content="MPSC MCQ practice, MPSC questions, Maharashtra Civil Services practice, MPSC History Geography Polity, MPSC preparation online, MPSC free MCQ, MPSC objective questions, MPSC practice test, MPSC mock test free, MPSC bilingual questions Marathi English, MPSC History MCQ, MPSC Geography MCQ, MPSC Polity MCQ, MPSC Economy MCQ, MPSC Science MCQ, MPSC Current Affairs MCQ, MPSC CSAT practice, MPSC descriptive questions, MPSC answer writing, MPSC 2025 practice, Maharashtra Rajyaseva MCQ, MPSC Group B MCQ, MPSC Group C MCQ, PSI STI ASO practice questions, MPSC important questions, MPSC question bank free, MPSC online practice, महाराष्ट्र लोकसेवा आयोग MCQ, MPSC अभ्यास प्रश्न" />
         <link rel="canonical" href="https://abhyas.in/practice-hub" />
       </Helmet>
       <Navbar />

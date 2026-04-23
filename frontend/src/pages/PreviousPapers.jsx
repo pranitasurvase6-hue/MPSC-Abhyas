@@ -176,7 +176,7 @@ export default function PreviousPapers() {
       <Helmet>
         <title>{title} | Abhyas - MPSC Previous Year Papers</title>
         <meta name="description" content={`Solve ${title} questions online with answers and explanations in Marathi and English. Free MPSC previous year paper practice on Abhyas.`} />
-        <meta name="keywords" content={`${title}, MPSC previous papers, MPSC question paper 2025, Maharashtra Civil Services exam paper`} />
+        <meta name="keywords" content={`${title}, MPSC previous papers, MPSC question paper 2025, Maharashtra Civil Services exam paper, MPSC prelims 2025, MPSC previous year questions with answers, MPSC solved papers, MPSC paper solution, MPSC answer key, MPSC question paper Marathi English, Maharashtra Rajyaseva previous papers, MPSC Civil Services prelims paper 1, MPSC Civil Services prelims paper 2, MPSC Group B previous papers, MPSC PSI STI ASO previous papers, MPSC 2025 question paper, MPSC 2024 question paper, MPSC official question paper, MPSC exam paper with solutions, महाराष्ट्र लोकसेवा आयोग प्रश्नपत्रिका, MPSC जुने प्रश्नपत्र, राज्यसेवा प्रश्नपत्रिका उत्तरे`} />
         <link rel="canonical" href={`https://abhyas.in/previous-papers/${exam}/${paper}`} />
       </Helmet>
       <Navbar />
@@ -203,32 +203,32 @@ export default function PreviousPapers() {
         )}
 
         {/* Paper Header - Actual Paper Style */}
-        <div className="bg-white rounded-lg shadow-sm p-6 mb-4 border-2 border-gray-300">
+        <div className="bg-white rounded-lg shadow-sm p-4 mb-4 border-2 border-gray-300">
           <div className="text-center border-b-2 border-gray-300 pb-4 mb-4">
-            <h1 className="text-2xl font-bold text-[#1f2f4a] mb-2">{title}</h1>
+            <h1 className="text-lg sm:text-2xl font-bold text-[#1f2f4a] mb-2">{title}</h1>
             {examInfo && (
               <>
-                <p className="text-lg text-gray-800 mb-1">{examInfo.titleMr}</p>
-                <div className="flex justify-center gap-6 mt-3 text-sm">
+                <p className="text-sm sm:text-lg text-gray-800 mb-1">{examInfo.titleMr}</p>
+                <div className="flex flex-wrap justify-center gap-2 sm:gap-6 mt-3 text-xs sm:text-sm">
                   <span className="font-semibold">परीक्षा दि. {examInfo.examDateMr}</span>
                   <span className="font-semibold">Booklet: {examInfo.bookletCode}</span>
-                  <span className="font-semibold">प्रश्नपुस्तिका क्रमांक: {examInfo.bookletNumber}</span>
+                  <span className="font-semibold">क्रमांक: {examInfo.bookletNumber}</span>
                 </div>
               </>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="grid grid-cols-2 gap-3 text-sm">
             <div className="text-center p-2 bg-gray-50 rounded">
-              <p className="font-bold text-gray-700">एकूण प्रश्न / Total Questions</p>
-              <p className="text-xl font-bold text-[#1f2f4a]">{examInfo?.totalQuestions || questions.length}</p>
+              <p className="font-bold text-gray-700 text-xs sm:text-sm">एकूण प्रश्न / Total Questions</p>
+              <p className="text-lg sm:text-xl font-bold text-[#1f2f4a]">{examInfo?.totalQuestions || questions.length}</p>
             </div>
             <div className="text-center p-2 bg-gray-50 rounded">
-              <p className="font-bold text-gray-700">एकूण गुण / Total Marks</p>
-              <p className="text-xl font-bold text-[#1f2f4a]">{examInfo?.totalMarks || 100}</p>
+              <p className="font-bold text-gray-700 text-xs sm:text-sm">एकूण गुण / Total Marks</p>
+              <p className="text-lg sm:text-xl font-bold text-[#1f2f4a]">{examInfo?.totalMarks || 100}</p>
             </div>
           </div>
           {examInfo && (
-            <div className="mt-3 text-center text-sm">
+            <div className="mt-3 text-center text-xs sm:text-sm">
               <p className="font-semibold text-gray-700">{examInfo.paperTypeMr} / {examInfo.paperType}</p>
               <p className="text-gray-600 mt-1">वेळ: {examInfo.durationMr} / Time: {examInfo.duration}</p>
             </div>
@@ -290,7 +290,7 @@ export default function PreviousPapers() {
             return (
               <div
                 key={questionId}
-                className="no-copy border-2 border-gray-300 rounded-lg p-5 bg-white shadow-sm"
+                className="no-copy border-2 border-gray-300 rounded-lg p-3 sm:p-5 bg-white shadow-sm"
                 style={{ userSelect: 'none', WebkitUserSelect: 'none' }}
                 onCopy={(e) => e.preventDefault()}
                 onCut={(e) => e.preventDefault()}
@@ -302,34 +302,28 @@ export default function PreviousPapers() {
                 }}
               >
                 {/* Question Header - Paper Style */}
-                <div className="flex items-start gap-3 mb-4 pb-3 border-b border-gray-200">
-                  <span className="inline-block bg-[#1f2f4a] text-white text-sm font-bold px-3 py-1.5 rounded min-w-[50px] text-center">
+                <div className="flex items-start gap-2 mb-3 pb-3 border-b border-gray-200">
+                  <span className="inline-block bg-[#1f2f4a] text-white text-xs sm:text-sm font-bold px-2 py-1 rounded min-w-[40px] sm:min-w-[50px] text-center flex-shrink-0">
                     Q{index + 1}
                   </span>
-                  <div className="flex-1">
-                    <div className="text-base leading-relaxed whitespace-pre-line">
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm sm:text-base leading-relaxed whitespace-pre-line break-words">
                       {getQuestionText(q)}
                     </div>
                     {/* Question Image Display */}
                     {q.questionImage && (
-                      <div className="mt-4 flex justify-center">
-                        <img 
-                          src={q.questionImage} 
+                      <div className="mt-3 flex justify-center">
+                        <img
+                          src={q.questionImage}
                           alt={`Question ${index + 1} diagram`}
-                          className="w-full max-w-3xl h-auto border-2 border-gray-300 rounded-lg shadow-sm"
+                          className="w-full max-w-lg h-auto border-2 border-gray-300 rounded-lg shadow-sm"
                           onError={(e) => {
                             e.target.style.display = 'none';
-                            console.error('Failed to load image:', q.questionImage);
                           }}
                         />
                       </div>
                     )}
                   </div>
-                  {q.marks && (
-                    <span className="text-sm bg-blue-100 text-blue-800 font-semibold px-3 py-1 rounded whitespace-nowrap">
-                      M
-                    </span>
-                  )}
                 </div>
 
                 {/* Options - Paper Style */}
@@ -364,7 +358,7 @@ export default function PreviousPapers() {
                           <span className="font-bold text-gray-900 min-w-[30px] text-base">
                             {optionLabel}.
                           </span>
-                          <div className="flex-1 text-sm">
+                          <div className="flex-1 text-xs sm:text-sm">
                             {getOptionText(q, optIndex)}
                           </div>
                           {showResult && isCorrect && (

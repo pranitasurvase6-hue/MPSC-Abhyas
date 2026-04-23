@@ -54,8 +54,8 @@ export default function InstantHelp() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <Sparkles className="w-10 h-10 text-[#1f2f4a]" />
-            <h1 className="text-5xl font-bold text-[#1f2f4a]">Instant Help</h1>
+            <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 text-[#1f2f4a]" />
+            <h1 className="text-3xl sm:text-5xl font-bold text-[#1f2f4a]">Instant Help</h1>
           </div>
           <p className="text-lg text-gray-600">
             Ask any question and get instant AI-powered answers

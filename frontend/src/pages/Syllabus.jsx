@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import Navbar from '../components/Navbar'
 import { ChevronDown, ChevronRight, BookOpen, ArrowLeft } from 'lucide-react'
 
@@ -177,6 +178,12 @@ export default function Syllabus() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Helmet>
+        <title>{data.title} Syllabus | Abhyas - MPSC Exam Preparation</title>
+        <meta name="description" content={`Complete ${data.title} syllabus with all subjects and topics. Free MPSC syllabus guide in Marathi and English on Abhyas.`} />
+        <meta name="keywords" content={`${data.title} syllabus, MPSC syllabus 2025, MPSC syllabus Marathi, MPSC syllabus PDF, Maharashtra Civil Services syllabus, MPSC Rajyaseva syllabus, MPSC Group B syllabus, MPSC Group C syllabus, PSI STI ASO syllabus, MPSC prelims syllabus, MPSC mains syllabus, MPSC subject wise syllabus, MPSC History syllabus, MPSC Geography syllabus, MPSC Polity syllabus, MPSC Economy syllabus, MPSC Science syllabus, MPSC Current Affairs syllabus, MPSC CSAT syllabus, महाराष्ट्र लोकसेवा आयोग अभ्यासक्रम, MPSC अभ्यासक्रम 2025, राज्यसेवा अभ्यासक्रम, MPSC important topics, MPSC exam pattern`} />
+        <link rel="canonical" href={`https://abhyas.in/syllabus/mpsc/${groupKey}`} />
+      </Helmet>
       <Navbar />
       <div className="container mx-auto px-4 py-8 max-w-4xl">
 
