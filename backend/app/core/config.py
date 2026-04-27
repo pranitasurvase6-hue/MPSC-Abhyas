@@ -26,6 +26,7 @@ class Settings(BaseSettings):
         "https://abhyas.in",
         "https://www.abhyas.in",
         "https://abhyas.netlify.app",
+        "https://mpsc-abhyas.onrender.com",
     ]
     
     # Database
